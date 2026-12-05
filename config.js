@@ -39,7 +39,7 @@ window.NSS_CONFIG = {
      phanTramChiaKhach: bạn chia lại cho khách bao nhiêu % hoa hồng.
      hoaHong: sàn trả hoa hồng khoảng bao nhiêu % giá trị đơn [thấp nhất, cao nhất],
      chỉ dùng để ƯỚC TÍNH tiền hoàn cho khách xem. */
-  phanTramChiaKhach: 70, // chia khách 70% hoa hồng (chốt 06/12/2026)
+  phanTramChiaKhach: 100, // chia khách 100% hoa hồng (người dùng đổi lại 06/12/2026)
   hoaHong: {
     shopee: [2, 10],
     lazada: [2, 8],
