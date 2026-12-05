@@ -52,7 +52,7 @@ window.NSS_CONFIG = {
   fbThanhVien: "331,2K",
   lienHe: {
     facebook: "https://www.facebook.com/groups/616762932236833",
-    tiktok: "", // để trống = ẩn nút TikTok; có kênh thì dán link kênh vào đây
+    tiktok: "https://www.tiktok.com/@namsandeal98", // kênh Nam Săn Deal; để trống = ẩn nút TikTok
   },
   // Link cho các nút "Nhắn admin" (nút chat tròn, tra cứu, rút tiền, hỗ trợ).
   // Tạm để nhóm Facebook; có Zalo cá nhân hoặc Messenger thì dán link đó vào đây.
