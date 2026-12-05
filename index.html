@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nghiện Săn Sale – Hoàn tiền khi mua Shopee, Lazada, TikTok Shop</title>
+  <meta name="description" content="Dán link sản phẩm Shopee, Lazada, TikTok Shop để lấy link hoàn tiền. Mua như bình thường, nhận lại tiền hoàn sau khi đơn thành công." />
+  <meta name="theme-color" content="#F5317F" />
+
+  <!-- Ảnh + tiêu đề khi share link lên Facebook/Zalo (khi có tên miền thì thêm og:url, og:image đầy đủ) -->
+  <meta property="og:site_name" content="Nghiện Săn Sale" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nghiện Săn Sale – Mua sắm nhận lại tiền hoàn" />
+  <meta property="og:description" content="Dán link Shopee, Lazada, TikTok Shop để lấy link hoàn tiền. Rút từ 50.000đ." />
+
+  <!-- Cài lên màn hình chính (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Săn Sale" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== Bộ icon dùng chung ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="nss-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A00" />
+      <stop offset=".55" stop-color="#F5317F" />
+      <stop offset="1" stop-color="#6A2BE0" />
+    </linearGradient>
+    <linearGradient id="nss-depth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".45" stop-color="#2A0B5E" stop-opacity="0" />
+      <stop offset="1" stop-color="#2A0B5E" stop-opacity=".32" />
+    </linearGradient>
+    <linearGradient id="nss-bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#EADFFF" />
+    </linearGradient>
+    <radialGradient id="nss-coin" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#FFF6C2" />
+      <stop offset=".45" stop-color="#FFC94A" />
+      <stop offset="1" stop-color="#F59E0B" />
+    </radialGradient>
+  </defs>
+  <!-- Logo 3D: túi mua sắm có dấu % (săn sale) + đồng xu vàng (tiền hoàn) -->
+  <symbol id="logo" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="14" fill="url(#nss-grad)" />
+    <rect width="48" height="48" rx="14" fill="url(#nss-depth)" />
+    <path d="M0 14A14 14 0 0 1 14 0h20a14 14 0 0 1 14 14v4C31 25 15 17 0 24z" fill="#fff" opacity=".16" />
+    <g transform="rotate(-7 23 28)">
+      <path d="M14 20h21l-1.5 17.2a2.8 2.8 0 0 1-2.8 2.6H18.3a2.8 2.8 0 0 1-2.8-2.6z" fill="#3B0A6B" opacity=".28" />
+      <path d="M17.5 18.5v-1.8a5.5 5.5 0 0 1 11 0v1.8" fill="none" stroke="#F4EEFF" stroke-width="2.9" stroke-linecap="round" />
+      <path d="M12.5 18.5h21l-1.5 17.2a2.8 2.8 0 0 1-2.8 2.6H16.8a2.8 2.8 0 0 1-2.8-2.6z" fill="url(#nss-bag)" />
+      <path d="M12.5 18.5h21l-.15 1.8H12.65z" fill="#fff" />
+      <path d="M15.2 21.5h2l-1 14.4h-1.6z" fill="#fff" opacity=".9" />
+      <circle cx="19.9" cy="24.2" r="2.2" fill="#F5317F" />
+      <circle cx="26.3" cy="32" r="2.2" fill="#C026D3" />
+      <path d="M26.6 22.9 19.4 33.1" stroke="#E0307F" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+    <circle cx="35.8" cy="37" r="8.2" fill="#C2410C" opacity=".55" />
+    <circle cx="35.6" cy="35.6" r="8.2" fill="url(#nss-coin)" stroke="#fff" stroke-width="2.2" />
+    <circle cx="35.6" cy="35.6" r="5.4" fill="none" stroke="#F59E0B" stroke-width="1.1" />
+    <text x="35.6" y="39.4" text-anchor="middle" font-family="'Baloo 2','Be Vietnam Pro',Arial,sans-serif" font-weight="800" font-size="10.5" fill="#B45309">đ</text>
+    <ellipse cx="32.6" cy="31.8" rx="2.4" ry="1.3" fill="#fff" opacity=".75" transform="rotate(-35 32.6 31.8)" />
+  </symbol>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" /></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2M13 11v2M13 17v2" /></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 10v12" /><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z" /><circle cx="7.5" cy="7.5" r="1" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17" /><path d="M16 7h6v6" /></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></symbol>
+    <symbol id="b-fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 8.5V6.8c0-.8.5-1 1-1h2.2V2.1L14.2 2C10.9 2 10 4.4 10 6.4v2.1H7.8v3.8H10V22h4v-9.7h3l.4-3.8z" /></symbol>
+    <symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.2h1.7L7.4 4.73H5.58z" /></symbol>
+    <symbol id="b-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z" /></symbol>
+  <!-- Logo 3 sàn (nút "Sàn được hỗ trợ") -->
+  <symbol id="s-shopee" viewBox="0 0 48 48">
+    <defs><linearGradient id="g-shopee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A3D" /><stop offset="1" stop-color="#EE4D2D" /></linearGradient></defs>
+    <rect width="48" height="48" rx="12" fill="url(#g-shopee)" stroke="none" />
+    <path d="M17.5 17.5v-1.6a6.5 6.5 0 0 1 13 0v1.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M11.2 17.2h25.6a1.6 1.6 0 0 1 1.6 1.7l-1.1 17.2a3.2 3.2 0 0 1-3.2 3H13.9a3.2 3.2 0 0 1-3.2-3L9.6 18.9a1.6 1.6 0 0 1 1.6-1.7z" fill="#fff" stroke="none" />
+    <text x="24" y="35.2" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-weight="800" font-size="17" fill="#EE4D2D" stroke="none">S</text>
+  </symbol>
+  <symbol id="s-lazada" viewBox="0 0 48 48">
+    <defs><linearGradient id="g-lazada" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB21E" /><stop offset=".45" stop-color="#F5317F" /><stop offset="1" stop-color="#6A2BE0" /></linearGradient></defs>
+    <rect width="48" height="48" rx="12" fill="#0F146D" stroke="none" />
+    <path d="M24 37.5C14.5 31.6 9.5 26.2 9.5 20.4c0-4.6 3.4-7.9 7.6-7.9 2.9 0 5.2 1.5 6.9 4 1.7-2.5 4-4 6.9-4 4.2 0 7.6 3.3 7.6 7.9 0 5.8-5 11.2-14.5 17.1z" fill="url(#g-lazada)" stroke="none" />
+  </symbol>
+  <symbol id="s-tiktok" viewBox="0 0 48 48">
+    <defs><path id="tt-note" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.840-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.040-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" /></defs>
+    <rect width="48" height="48" rx="12" fill="#111" stroke="none" />
+    <g transform="translate(11 10.6) scale(1.1)" stroke="none">
+      <use href="#tt-note" x="-0.9" y="-0.9" fill="#25F4EE" />
+      <use href="#tt-note" x="0.9" y="0.9" fill="#FE2C55" />
+      <use href="#tt-note" fill="#fff" />
+    </g>
+  </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" /></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m8 7 4-4 4 4" /><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2" /></symbol>
+    <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M12 8v8M8 12h8" /></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" /></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4M12 17h.01" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9" /><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" /><path d="M5 12v8h14v-8" /></symbol>
+  </g>
+</svg>
+
+<!-- ===== Thanh trên cùng ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#trang-chu" aria-label="NghienSanSale.vn – Trang chủ">
+      <img class="brand-logo" src="images/logo.png" alt="" width="44" height="44" />
+      <span class="brand-text">NghienSanSale<em>.vn</em></span>
+    </a>
+    <nav class="topnav" aria-label="Menu chính">
+      <a href="#trang-chu" data-nav="trang-chu">Trang chủ</a>
+      <a href="#ma-giam-gia" data-nav="ma-giam-gia">Mã giảm giá</a>
+      <a href="#tin-tuc" data-nav="tin-tuc">Cẩm nang</a>
+      <a href="#vi" data-nav="vi">Ví</a>
+      <a href="#tai-khoan" data-nav="tai-khoan">Tài khoản</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-soft btn-sm top-login" type="button" data-action="open-auth" id="top-login" hidden>
+        <svg><use href="#i-user" /></svg><span>Đăng nhập</span>
+      </button>
+      <a class="top-user" href="#tai-khoan" id="top-user" hidden aria-label="Tài khoản của bạn">
+        <span class="top-user-ava"><svg><use href="#i-user" /></svg></span><span id="top-user-ten"></span>
+      </a>
+      <button class="icon-btn" type="button" data-action="focus-paste" aria-label="Dán link sản phẩm">
+        <svg><use href="#i-search" /></svg>
+      </button>
+      <button class="icon-btn icon-btn--grad" type="button" data-action="open-drawer" aria-label="Mở menu">
+        <svg><use href="#i-menu" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ================= TRANG CHỦ ================= -->
+  <section class="view" id="view-trang-chu" data-title="Nghiện Săn Sale – Hoàn tiền khi mua Shopee, Lazada, TikTok Shop">
+
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner container">
+        <div class="hero-text">
+          <span class="pill-badge"><svg><use href="#i-sparkle" /></svg><span>Hoàn đến <span data-cfg="chia">70</span>% hoa hồng mỗi đơn</span></span>
+          <h1>Mua Shopee, Lazada, TikTok<br /><span class="hl">Nhận lại tiền hoàn</span> mỗi đơn</h1>
+          <p class="hero-sub">Dán link sản phẩm để lấy link hoàn tiền, mua như bình thường. Đơn thành công là tiền hoàn về tay bạn.</p>
+          <div class="platforms" aria-label="Sàn được hỗ trợ">
+            <span class="plat"><svg aria-hidden="true"><use href="#s-shopee" /></svg>Shopee</span>
+            <span class="plat"><svg aria-hidden="true"><use href="#s-lazada" /></svg>Lazada</span>
+            <span class="plat"><svg aria-hidden="true"><use href="#s-tiktok" /></svg>TikTok</span>
+          </div>
+        </div>
+
+        <!-- Ô dán link -->
+        <div class="paste-card" id="paste-card">
+          <!-- Hình 3D: túi mua sắm, đồng xu, thẻ SALE -->
+          <div class="hero-3d" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="b3-front" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FF86B6" /><stop offset=".5" stop-color="#F5317F" /><stop offset="1" stop-color="#8E2BE0" />
+                </linearGradient>
+                <linearGradient id="b3-side" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#B21E78" /><stop offset="1" stop-color="#4E1AA8" />
+                </linearGradient>
+                <linearGradient id="b3-in" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4A0F7A" /><stop offset="1" stop-color="#8A1F8F" />
+                </linearGradient>
+                <linearGradient id="b3-tag" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFC24D" /><stop offset="1" stop-color="#FF6A00" />
+                </linearGradient>
+                <filter id="b3-blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="5" /></filter>
+                <filter id="b3-emboss" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#5A1170" flood-opacity=".4" /></filter>
+              </defs>
+
+              <ellipse class="b3-shadow" cx="104" cy="188" rx="62" ry="8" fill="#2A1060" opacity=".3" filter="url(#b3-blur)" />
+
+              <g class="b3-float b3-float--bag">
+                <path d="M82 72C82 30 130 30 130 72" fill="none" stroke="#EDE4FF" stroke-width="10" stroke-linecap="round" />
+                <path d="M85 62C88 40 124 40 127 62" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M56 72 74 62h86l-18 10z" fill="url(#b3-in)" />
+                <path d="M142 72 160 62l-6 98a7 7 0 0 1-5 6.5L136 172z" fill="url(#b3-side)" />
+                <path d="M56 72h86l-6 94a6 6 0 0 1-6 6H64a6 6 0 0 1-6-6z" fill="url(#b3-front)" />
+                <path d="M56 72h86l-.5 7H56.5z" fill="#fff" opacity=".22" />
+                <path d="M65 84h10l-3 76h-8z" fill="#fff" opacity=".3" />
+                <g filter="url(#b3-emboss)">
+                  <circle cx="84" cy="104" r="10" fill="#fff" />
+                  <circle cx="114" cy="140" r="10" fill="#fff" />
+                  <path d="M118 96 80 148" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+                </g>
+                <circle cx="84" cy="104" r="4" fill="#F5317F" />
+                <circle cx="114" cy="140" r="4" fill="#B026C9" />
+              </g>
+
+              <g class="b3-float b3-float--tag">
+                <g transform="rotate(-18 40 62)">
+                  <path d="M20 50h34l12 12-12 12H20a7 7 0 0 1-7-7V57a7 7 0 0 1 7-7z" fill="#C2410C" transform="translate(1.5 3)" opacity=".5" />
+                  <path d="M20 50h34l12 12-12 12H20a7 7 0 0 1-7-7V57a7 7 0 0 1 7-7z" fill="url(#b3-tag)" />
+                  <path d="M21 53h31" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="55" cy="62" r="3.4" fill="#fff" />
+                  <text x="34" y="67" text-anchor="middle" font-family="'Baloo 2','Be Vietnam Pro',sans-serif" font-weight="800" font-size="14" fill="#fff">SALE</text>
+                </g>
+              </g>
+
+              <g class="b3-float b3-float--coin1">
+                <g transform="translate(158 150)">
+                  <circle r="22" cy="5" fill="#C2410C" />
+                  <circle r="22" fill="url(#nss-coin)" />
+                  <circle r="15.5" fill="none" stroke="#F59E0B" stroke-width="2.2" />
+                  <text y="8" text-anchor="middle" font-family="'Baloo 2','Be Vietnam Pro',sans-serif" font-weight="800" font-size="23" fill="#B45309">đ</text>
+                  <ellipse cx="-8" cy="-10" rx="6" ry="3.2" fill="#fff" opacity=".8" transform="rotate(-35 -8 -10)" />
+                </g>
+              </g>
+              <g class="b3-float b3-float--coin2">
+                <g transform="translate(34 146) scale(.62)">
+                  <circle r="22" cy="5" fill="#C2410C" />
+                  <circle r="22" fill="url(#nss-coin)" />
+                  <circle r="15.5" fill="none" stroke="#F59E0B" stroke-width="2.2" />
+                  <text y="8" text-anchor="middle" font-family="'Baloo 2','Be Vietnam Pro',sans-serif" font-weight="800" font-size="23" fill="#B45309">đ</text>
+                  <ellipse cx="-8" cy="-10" rx="6" ry="3.2" fill="#fff" opacity=".8" transform="rotate(-35 -8 -10)" />
+                </g>
+              </g>
+              <g class="b3-float b3-float--coin3">
+                <g transform="translate(176 52) scale(.42 .48) rotate(18)">
+                  <circle r="22" cy="5" fill="#C2410C" />
+                  <circle r="22" fill="url(#nss-coin)" />
+                  <circle r="15.5" fill="none" stroke="#F59E0B" stroke-width="2.2" />
+                </g>
+              </g>
+
+              <path class="b3-spark" d="M184 98l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" fill="#fff" />
+              <path class="b3-spark b3-spark--2" d="M28 92l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" fill="#FFE14D" />
+            </svg>
+          </div>
+
+          <form id="paste-form" autocomplete="off" novalidate>
+            <label class="paste-label" for="paste-input">Link sản phẩm</label>
+            <div class="paste-field">
+              <svg class="paste-ico"><use href="#i-link" /></svg>
+              <input id="paste-input" type="text" inputmode="url" placeholder="Dán link Shopee, Lazada, TikTok Shop…" aria-describedby="paste-error" />
+              <button class="paste-btn" type="button" data-action="paste" aria-label="Dán từ bộ nhớ tạm">
+                <svg><use href="#i-clipboard" /></svg><span>Dán</span>
+              </button>
+            </div>
+            <p class="paste-error" id="paste-error" role="alert" hidden></p>
+            <button class="btn btn-grad btn-block" type="submit">
+              <svg><use href="#i-zap" /></svg> Lấy link hoàn tiền
+            </button>
+            <button class="link-btn" type="button" data-action="open-guide">
+              <svg><use href="#i-info" /></svg> Bạn chưa biết cách lấy link?
+            </button>
+          </form>
+
+          <!-- Kết quả -->
+          <div class="result" id="result" hidden>
+            <div class="result-head">
+              <span class="ok-dot"><svg><use href="#i-check" /></svg></span>
+              <div>
+                <strong id="r-title">Link hợp lệ nhận hoàn tiền</strong>
+                <span class="r-plat" id="r-plat">Shopee</span>
+              </div>
+              <button class="icon-btn icon-btn--sm" type="button" data-action="reset" aria-label="Lấy link khác">
+                <svg><use href="#i-x" /></svg>
+              </button>
+            </div>
+
+            <div class="r-loading" id="r-loading" hidden>
+              <span class="spin" aria-hidden="true"></span>
+              <span>Đang lấy ảnh, giá và tiền hoàn của sản phẩm…</span>
+            </div>
+
+            <div id="r-ready">
+              <!-- Thẻ sản phẩm: ảnh to, tên đầy đủ, giá (khi máy chủ trả thông tin) -->
+              <div class="r-product" id="r-product" hidden>
+                <div class="r-img-wrap" id="r-img-wrap">
+                  <img id="r-img" alt="" width="480" height="480" referrerpolicy="no-referrer" />
+                </div>
+                <span class="r-badge"><svg><use href="#i-cart" /></svg> Sản phẩm hợp lệ nhận hoàn tiền</span>
+                <strong class="r-name" id="r-name"></strong>
+                <div class="r-stat" id="r-gia-box">
+                  <span class="r-stat-ico"><svg><use href="#i-tag" /></svg></span>
+                  <div>
+                    <span class="r-stat-label">Giá bán hiện tại</span>
+                    <strong class="r-stat-val" id="r-gia"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="r-stat r-stat--hoan">
+                <span class="r-stat-ico"><svg><use href="#i-wallet" /></svg></span>
+                <div>
+                  <span class="r-stat-label" id="r-rate-label">Tỷ lệ hoàn ước tính</span>
+                  <strong class="rate" id="r-rate">1,4% – 7%</strong>
+                  <span class="rate-sub" id="r-rate-sub" hidden></span>
+                </div>
+              </div>
+
+              <div class="r-note" id="r-note" hidden>
+                <svg><use href="#i-alert" /></svg>
+                <div>
+                  <b>Lưu ý</b>
+                  <p>Tiền hoàn là số tạm tính theo giá hiện tại. Số thực nhận tính theo số tiền bạn thanh toán, sau khi trừ voucher và mã giảm giá.</p>
+                  <p>Tiền hoàn chỉ được ghi nhận khi đơn giao thành công, không hủy, không trả hàng.</p>
+                </div>
+              </div>
+
+              <label class="calc" id="r-calc">
+                <span>Nhập giá sản phẩm để xem tiền hoàn dự kiến</span>
+                <div class="calc-field">
+                  <input id="r-price" type="text" inputmode="numeric" placeholder="Ví dụ: 250.000" />
+                  <span class="unit">đ</span>
+                </div>
+                <output id="r-estimate" class="estimate" hidden></output>
+              </label>
+
+              <div class="aff-warn" id="r-warn" hidden>
+                <svg><use href="#i-alert" /></svg>
+                <span>Chủ web chưa cài mã affiliate trong <b>config.js</b> nên link này chưa ghi nhận hoàn tiền.</span>
+              </div>
+
+              <span class="muted small">Link hoàn tiền của bạn</span>
+              <div class="out-link">
+                <input id="r-link" type="text" readonly aria-label="Link hoàn tiền" />
+                <button class="btn btn-soft btn-sm" type="button" data-action="copy-link"><svg><use href="#i-copy" /></svg>Sao chép</button>
+              </div>
+
+              <a class="btn btn-grad btn-block" id="r-open" href="#" target="_blank" rel="noopener">
+                <svg><use href="#i-cart" /></svg> <span id="r-open-text">Mở Shopee mua hàng</span>
+              </a>
+              <p class="member-note">Đơn được gắn mã thành viên <b data-member>NSS…</b>. Nhắn mã này cho admin để tra tiền hoàn.</p>
+            </div>
+
+            <div id="r-soon" hidden>
+              <p class="soon-text"><b id="r-soon-plat">Lazada</b> đang được cập nhật trên web. Bạn nhắn link sản phẩm cho admin, admin gửi lại link hoàn tiền ngay.</p>
+              <a class="btn btn-navy btn-block" data-link="hoTro" href="#" target="_blank" rel="noopener"><svg><use href="#i-chat" /></svg> Nhắn admin lấy link</a>
+            </div>
+
+            <div id="r-none" hidden>
+              <p class="soon-text" id="r-none-text">Sản phẩm này không có hoàn tiền.</p>
+              <button class="btn btn-grad btn-block" type="button" data-action="reset"><svg><use href="#i-link" /></svg> Thử sản phẩm khác</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cài lên màn hình chính -->
+    <div class="container">
+      <div class="install-card" id="install-card" hidden>
+        <img src="icons/icon-192.png" alt="" width="56" height="56" />
+        <div class="install-body">
+          <strong>Cài đặt ứng dụng</strong>
+          <p>Thêm Nghiện Săn Sale vào màn hình chính để mở nhanh như app.</p>
+          <ol class="install-steps" id="install-ios">
+            <li><span>1</span><p>Bấm nút <b>Chia sẻ</b> <svg class="inline-ico"><use href="#i-share" /></svg> trên thanh công cụ Safari.</p></li>
+            <li><span>2</span><p>Chọn <b>Thêm vào MH chính</b> <svg class="inline-ico"><use href="#i-plus-square" /></svg> rồi bấm <b>Thêm</b>.</p></li>
+          </ol>
+          <button class="btn btn-grad btn-sm" type="button" id="install-android" data-action="install" hidden><svg><use href="#i-download" /></svg> Cài đặt ngay</button>
+        </div>
+        <button class="icon-btn icon-btn--sm install-close" type="button" data-action="close-install" aria-label="Đóng"><svg><use href="#i-x" /></svg></button>
+      </div>
+    </div>
+
+    <!-- Số liệu nhanh -->
+    <div class="container">
+      <ul class="quick-stats">
+        <li><strong><span data-cfg="chia">70</span>%</strong><span>hoa hồng chia lại cho bạn</span></li>
+        <li><strong data-cfg="rut">50K</strong><span>rút tiền tối thiểu</span></li>
+        <li><strong><span data-cfg="fb-tv">331,2K</span>+</strong><span>thành viên nhóm săn sale</span></li>
+      </ul>
+    </div>
+
+    <!-- Nhóm Facebook – khoe cộng đồng cho uy tín -->
+    <section class="section container" id="nhom-facebook">
+      <div class="fb-showcase">
+        <div class="fb-text">
+          <span class="eyebrow">Cộng đồng thật</span>
+          <h2>Hơn <span class="grad-text"><span data-cfg="fb-tv">331,2K</span> thành viên</span> đang săn sale cùng nhau</h2>
+          <p>Nghiện Săn Sale là nhóm Facebook công khai. Mã giảm giá, voucher và deal hời được chia sẻ mỗi ngày.</p>
+          <a class="btn btn-fb" data-link="facebook" href="#" target="_blank" rel="noopener"><svg><use href="#i-users" /></svg>Vào nhóm Facebook</a>
+        </div>
+        <a class="fb-card" data-link="facebook" data-tilt href="#" target="_blank" rel="noopener" aria-label="Mở nhóm Facebook Nghiện Săn Sale">
+          <span class="fb-bar" aria-hidden="true"><i></i><i></i><i></i><span class="fb-url"><svg><use href="#i-lock" /></svg>facebook.com/groups/616762932236833</span></span>
+          <img src="images/fb-cover.jpg" width="1200" height="620" alt="Ảnh bìa nhóm Facebook Nghiện Săn Sale" loading="lazy" />
+          <span class="fb-head">
+            <span class="fb-info">
+              <b>Nghiện Săn Sale</b>
+              <span><svg><use href="#i-globe" /></svg>Nhóm công khai · <b data-cfg="fb-tv">331,2K</b> thành viên</span>
+            </span>
+            <span class="fb-join"><svg><use href="#i-users" /></svg>Tham gia</span>
+          </span>
+          <span class="fb-sticker" aria-hidden="true"><svg><use href="#i-users" /></svg><span data-cfg="fb-tv">331,2K</span>+</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cách lấy link -->
+    <section class="section container" id="cach-lay-link">
+      <div class="section-head">
+        <span class="eyebrow">Hướng dẫn nhanh</span>
+        <h2>Nhận hoàn tiền trong 3 bước</h2>
+        <p>Chưa tới 1 phút cho mỗi đơn hàng.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-no">1</span>
+          <h3>Sao chép link sản phẩm</h3>
+          <p>Mở app Shopee, Lazada hoặc TikTok, vào sản phẩm muốn mua, bấm <b>Chia sẻ → Sao chép liên kết</b>.</p>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <h3>Dán link, lấy link hoàn tiền</h3>
+          <p>Quay lại Nghiện Săn Sale, bấm <b>Dán</b> rồi <b>Lấy link hoàn tiền</b>.</p>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <h3>Mua hàng, nhận tiền hoàn</h3>
+          <p>Bấm nút mở sàn, thêm vào giỏ và thanh toán như bình thường. Đơn thành công là có tiền hoàn.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Lưu ý -->
+    <section class="section container" id="luu-y">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--warn">Đọc kỹ trước khi mua</span>
+        <h2>5 lưu ý để không mất tiền hoàn</h2>
+      </div>
+      <div class="notes">
+        <details open>
+          <summary><span class="n">1</span>Xóa sản phẩm khỏi giỏ hàng trước</summary>
+          <p>Nếu sản phẩm đã nằm sẵn trong giỏ, hãy xóa đi. Chỉ thêm vào giỏ <b>sau khi</b> bấm link hoàn tiền.</p>
+        </details>
+        <details>
+          <summary><span class="n">2</span>Không bấm link của người khác</summary>
+          <p>Từ lúc bấm link hoàn tiền đến khi thanh toán xong, đừng mở link từ video, livestream hay nhóm khác. Đơn sẽ bị tính cho người đó.</p>
+        </details>
+        <details>
+          <summary><span class="n">3</span>Thanh toán ngay trong 30 phút</summary>
+          <p>Nên đặt hàng ngay sau khi bấm link để sàn ghi nhận đơn chắc chắn nhất.</p>
+        </details>
+        <details>
+          <summary><span class="n">4</span>Tắt chặn quảng cáo</summary>
+          <p>Ứng dụng chặn quảng cáo (Adblock) có thể làm mất mã theo dõi, khiến đơn không được ghi nhận.</p>
+        </details>
+        <details>
+          <summary><span class="n">5</span>Hủy đơn thì lấy link mới</summary>
+          <p>Muốn đặt lại sau khi hủy, hãy quay lại web lấy link mới rồi mua lại từ đầu.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Quy trình nhận tiền -->
+    <section class="section container" id="quy-trinh">
+      <div class="section-head">
+        <span class="eyebrow">Lộ trình tiền hoàn</span>
+        <h2>Tiền hoàn về như thế nào?</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="tl-dot tl-dot--1"><svg><use href="#i-cart" /></svg></span>
+          <div><span class="tl-when">Hôm nay</span><h3>Mua hàng</h3><p>Lấy link hoàn tiền và đặt hàng như bình thường.</p></div>
+        </li>
+        <li>
+          <span class="tl-dot tl-dot--2"><svg><use href="#i-clock" /></svg></span>
+          <div><span class="tl-when">1–2 ngày</span><h3>Ghi nhận đơn</h3><p>Sàn ghi nhận đơn tạm tính. Bạn tra cứu bằng mã thành viên.</p></div>
+        </li>
+        <li>
+          <span class="tl-dot tl-dot--3"><svg><use href="#i-wallet" /></svg></span>
+          <div><span class="tl-when">Sau khi sàn đối soát</span><h3>Nhận tiền</h3><p>Đơn hoàn tất và sàn đối soát xong, tiền hoàn chuyển về MoMo hoặc ngân hàng của bạn.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Vì sao chọn -->
+    <section class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Vì sao chọn chúng tôi</span>
+        <h2>Mua sắm tiết kiệm hơn mỗi ngày</h2>
+      </div>
+      <div class="features">
+        <article class="feature"><span class="f-ico f-ico--1"><svg><use href="#i-percent" /></svg></span><h3>Hoàn tiền cao</h3><p>Chia lại cho bạn đến <b><span data-cfg="chia">70</span>%</b> hoa hồng sàn trả cho mỗi đơn.</p></article>
+        <article class="feature"><span class="f-ico f-ico--2"><svg><use href="#i-bank" /></svg></span><h3>Rút tiền dễ</h3><p>Rút về MoMo hoặc tài khoản ngân hàng, chỉ từ <b data-cfg="rut-full">50.000đ</b>.</p></article>
+        <article class="feature"><span class="f-ico f-ico--3"><svg><use href="#i-store" /></svg></span><h3>Đủ 3 sàn lớn</h3><p>Shopee, Lazada, TikTok Shop. Dán link là biết được hoàn bao nhiêu.</p></article>
+        <article class="feature"><span class="f-ico f-ico--4"><svg><use href="#i-users" /></svg></span><h3>Nhóm săn sale</h3><p>Mã giảm giá, flash sale cập nhật mỗi ngày trong nhóm Facebook hơn <span data-cfg="fb-tv">331,2K</span> thành viên.</p></article>
+      </div>
+    </section>
+
+    <!-- Mã giảm giá nổi bật -->
+    <section class="section container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Ưu đãi hôm nay</span>
+          <h2>Mã giảm giá hot</h2>
+        </div>
+        <a class="see-all" href="#ma-giam-gia">Xem tất cả <svg><use href="#i-chevron" /></svg></a>
+      </div>
+      <div class="vouchers" id="home-vouchers"></div>
+    </section>
+
+    <!-- Cẩm nang mua sắm (bài viết ở data/tin-tuc.js) -->
+    <section class="section container" id="cam-nang">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow eyebrow--blue"><svg><use href="#i-book" /></svg>Cẩm nang mua sắm</span>
+          <h2>Tin tức &amp; bí quyết săn sale mới nhất</h2>
+        </div>
+        <a class="see-all see-all--btn" href="#tin-tuc">Xem tất cả <svg><use href="#i-chevron" /></svg></a>
+      </div>
+      <div class="tt-grid tt-grid--home" id="tt-home"></div>
+    </section>
+
+    <!-- Cộng đồng -->
+    <section class="section container">
+      <div class="community">
+        <div>
+          <h2>Vào nhóm săn sale miễn phí</h2>
+          <p>Mã giảm giá, deal sốc, flash sale được báo trước mỗi ngày.</p>
+        </div>
+        <div class="community-btns">
+          <a class="cbtn" data-link="facebook" href="#" target="_blank" rel="noopener"><svg><use href="#i-users" /></svg>Facebook</a>
+          <a class="cbtn" data-link="tiktok" href="#" target="_blank" rel="noopener"><svg><use href="#i-sparkle" /></svg>TikTok</a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= MÃ GIẢM GIÁ ================= -->
+  <section class="view" id="view-ma-giam-gia" data-title="Mã giảm giá – Nghiện Săn Sale" hidden>
+    <div class="page-head">
+      <div class="container">
+        <h1>Mã giảm giá</h1>
+        <p>Bấm <b>Sao chép</b> rồi dán mã ở bước thanh toán.</p>
+        <p class="ma-cap-nhat" id="ma-cap-nhat" hidden></p>
+      </div>
+    </div>
+    <div class="container section section--tight">
+      <div class="chips" role="tablist" aria-label="Lọc theo sàn">
+        <button class="chip is-active" type="button" data-filter="all">Tất cả</button>
+        <button class="chip" type="button" data-filter="shopee">Shopee</button>
+        <button class="chip" type="button" data-filter="lazada">Lazada</button>
+        <button class="chip" type="button" data-filter="tiktok">TikTok Shop</button>
+      </div>
+      <div class="vouchers" id="all-vouchers"></div>
+    </div>
+  </section>
+
+  <!-- ================= BLOG (CẨM NANG MUA SẮM) ================= -->
+  <section class="view" id="view-tin-tuc" data-title="Blog chia sẻ kinh nghiệm săn sale &amp; hoàn tiền – Nghiện Săn Sale" hidden>
+    <div class="bl-top">
+      <div class="container">
+        <nav class="bl-crumb" aria-label="Đường dẫn">
+          <a href="#trang-chu"><svg><use href="#i-home" /></svg>Trang chủ</a>
+          <svg class="bl-crumb-sep"><use href="#i-chevron" /></svg>
+          <span aria-current="page">Blog tin tức</span>
+        </nav>
+        <h1>Blog chia sẻ &amp; hướng dẫn</h1>
+        <p>Nơi tổng hợp mẹo săn sale Shopee, Lazada, TikTok và kinh nghiệm nhận hoàn tiền, giúp bạn mua sắm tiết kiệm hơn mỗi ngày.</p>
+      </div>
+    </div>
+
+    <div class="container bl-layout">
+      <div class="bl-main">
+        <section class="bl-khoi" id="bl-noi-bat" aria-labelledby="bl-nb-tieu">
+          <h2 class="bl-tieu" id="bl-nb-tieu"><span class="bl-vach" aria-hidden="true"></span>Bài viết nổi bật</h2>
+          <div class="bl-nb">
+            <div class="bl-nb-lon" id="bl-nb-lon"></div>
+            <div class="bl-nb-nho" id="bl-nb-nho"></div>
+          </div>
+        </section>
+
+        <section class="bl-khoi" id="bl-moi" aria-labelledby="bl-moi-tieu">
+          <div class="bl-tieu-hang">
+            <h2 class="bl-tieu" id="bl-moi-tieu"><svg><use href="#i-rss" /></svg><span id="bl-moi-chu">Bài viết mới nhất</span></h2>
+            <button class="bl-bo-loc" type="button" id="bl-bo-loc" hidden><svg><use href="#i-x" /></svg>Bỏ lọc</button>
+          </div>
+          <div class="bl-grid" id="tt-all"></div>
+        </section>
+      </div>
+
+      <aside class="bl-side" aria-label="Tìm và lọc bài viết">
+        <div class="bl-w bl-w--tim">
+          <h3 class="bl-w-tieu"><svg><use href="#i-search" /></svg>Tìm kiếm bài viết</h3>
+          <label class="bl-tim">
+            <span class="sr-only">Từ khóa</span>
+            <input type="search" id="bl-tim" placeholder="Nhập từ khóa tìm kiếm..." autocomplete="off" enterkeyhint="search" />
+            <svg><use href="#i-search" /></svg>
+          </label>
+        </div>
+        <div class="bl-w bl-w--muc">
+          <h3 class="bl-w-tieu"><svg><use href="#i-folder" /></svg>Danh mục blog</h3>
+          <ul class="bl-muc" id="bl-muc"></ul>
+        </div>
+        <div class="bl-w bl-w--xem" id="bl-w-xem" hidden>
+          <h3 class="bl-w-tieu"><svg><use href="#i-trend" /></svg>Xem nhiều nhất</h3>
+          <ol class="bl-xem" id="bl-xem"></ol>
+        </div>
+        <div class="bl-w bl-w--the">
+          <h3 class="bl-w-tieu"><svg><use href="#i-tag" /></svg>Thẻ phổ biến</h3>
+          <div class="bl-the" id="bl-the"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= ĐỌC BÀI ================= -->
+  <section class="view" id="view-bai-viet" data-title="Blog – Nghiện Săn Sale" hidden>
+    <div class="bl-top bl-top--bai">
+      <div class="container">
+        <nav class="bl-crumb" aria-label="Đường dẫn" id="bv-crumb"></nav>
+      </div>
+    </div>
+    <div class="container bv-layout">
+      <div class="bv-main">
+        <article class="bv" id="bv"></article>
+
+        <div class="bv-cta">
+          <div>
+            <h3>Mua sắm xong nhận lại tiền</h3>
+            <p>Dán link sản phẩm Shopee, Lazada, TikTok để lấy link hoàn tiền.</p>
+          </div>
+          <button class="btn btn-white" type="button" data-action="focus-paste"><svg><use href="#i-link" /></svg>Dán link ngay</button>
+        </div>
+
+        <section class="bv-bl" id="bv-bl" aria-labelledby="bv-bl-tieu">
+          <h2 class="bv-bl-tieu" id="bv-bl-tieu"><svg><use href="#i-chat" /></svg><span>Bình luận (<span id="bl-dem">0</span>)</span></h2>
+          <form class="bv-bl-form" id="bl-form" novalidate>
+            <label for="bl-noi-dung">Nội dung bình luận <b aria-hidden="true">*</b></label>
+            <textarea id="bl-noi-dung" rows="4" maxlength="1000" placeholder="Hãy chia sẻ suy nghĩ hoặc đặt câu hỏi của bạn tại đây..."></textarea>
+            <p class="bv-bl-loi" id="bl-loi" role="alert" hidden></p>
+            <div class="bv-bl-duoi">
+              <p class="bv-bl-ghi" id="bl-ghi"></p>
+              <button class="btn btn-grad" type="submit" id="bl-gui"><svg><use href="#i-send" /></svg>Gửi bình luận</button>
+            </div>
+          </form>
+          <ol class="bv-bl-ds" id="bl-ds"></ol>
+        </section>
+      </div>
+
+      <aside class="bv-side" aria-label="Mục lục bài viết">
+        <nav class="bv-toc" id="bv-toc-ben"></nav>
+      </aside>
+
+      <section class="bv-lq" aria-labelledby="bv-lq-tieu">
+        <div class="bl-tieu-hang">
+          <h2 class="bl-tieu" id="bv-lq-tieu"><span class="bl-vach" aria-hidden="true"></span>Bài viết liên quan</h2>
+          <a class="see-all" href="#tin-tuc">Xem tất cả <svg><use href="#i-chevron" /></svg></a>
+        </div>
+        <div class="bl-grid bl-grid--3" id="tt-khac"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= VÍ ================= -->
+  <section class="view" id="view-vi" data-title="Ví hoàn tiền – Nghiện Săn Sale" hidden>
+    <div class="page-head">
+      <div class="container">
+        <h1>Ví hoàn tiền</h1>
+        <p>Theo dõi tiền hoàn và các link bạn đã lấy.</p>
+      </div>
+    </div>
+    <div class="container section section--tight">
+      <div class="wallet-card">
+        <div class="wallet-top">
+          <span>Mã thành viên</span>
+          <button class="wallet-code" type="button" data-action="copy-member"><b data-member>NSS…</b><svg><use href="#i-copy" /></svg></button>
+        </div>
+        <span class="wallet-label">Số dư khả dụng</span>
+        <strong class="wallet-balance">Tra cứu với admin</strong>
+        <p class="wallet-note">Ví tự động đang được hoàn thiện. Trong lúc chờ, bạn nhắn <b>mã thành viên</b> cho admin để xem tiền hoàn và rút tiền (từ <span data-cfg="rut-full">50.000đ</span>).</p>
+        <div class="wallet-actions">
+          <a class="btn btn-white" data-link="hoTro" href="#" target="_blank" rel="noopener"><svg><use href="#i-search" /></svg>Tra cứu</a>
+          <a class="btn btn-white" data-link="hoTro" href="#" target="_blank" rel="noopener"><svg><use href="#i-bank" /></svg>Rút tiền</a>
+        </div>
+      </div>
+
+      <div class="section-head section-head--row section-head--small">
+        <h2>Link bạn đã lấy</h2>
+        <button class="link-btn link-btn--muted" type="button" data-action="clear-history" id="clear-history" hidden><svg><use href="#i-trash" /></svg>Xóa</button>
+      </div>
+      <ul class="history" id="history"></ul>
+      <div class="empty" id="history-empty">
+        <svg><use href="#i-link" /></svg>
+        <p>Chưa có link nào. Dán link sản phẩm để bắt đầu nhận hoàn tiền.</p>
+        <a class="btn btn-grad btn-sm" href="#trang-chu" data-action="focus-paste">Lấy link ngay</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TÀI KHOẢN ================= -->
+  <section class="view" id="view-tai-khoan" data-title="Tài khoản – Nghiện Săn Sale" hidden>
+    <div class="page-head">
+      <div class="container">
+        <h1>Tài khoản</h1>
+        <p>Mã thành viên giúp nhận ra đơn hàng nào là của bạn.</p>
+      </div>
+    </div>
+    <div class="container section section--tight">
+      <!-- Chưa đăng nhập (chỉ hiện khi web có máy chủ) -->
+      <div class="tk-khach" id="tk-khach" hidden>
+        <div>
+          <strong>Đăng nhập để nhận tiền hoàn</strong>
+          <p>Đăng nhập bằng Google, lần đầu nhập thêm số điện thoại. Tài khoản giữ mã thành viên và thông tin nhận tiền của bạn, đổi điện thoại vẫn không mất.</p>
+        </div>
+        <div class="tk-khach-btns">
+          <button class="btn btn-grad btn-block" type="button" data-action="open-auth">Đăng nhập bằng Google</button>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar"><svg><use href="#i-user" /></svg></div>
+        <div class="member-info">
+          <span class="tk-ten" id="tk-ten" hidden></span>
+          <span class="muted small">Mã thành viên của bạn</span>
+          <strong data-member>NSS…</strong>
+          <span class="muted small" id="tk-note">Lưu trên điện thoại này. Mọi link bạn lấy đều tự gắn mã này.</span>
+        </div>
+        <button class="btn btn-soft btn-sm" type="button" data-action="copy-member"><svg><use href="#i-copy" /></svg>Chép</button>
+      </div>
+
+      <!-- Đã đăng nhập -->
+      <div id="tk-vao" hidden>
+        <div class="tk-box">
+          <h2>Thông tin đăng nhập</h2>
+          <dl class="tk-dl">
+            <div><dt>Google</dt><dd id="tk-email"></dd></div>
+            <div><dt>Số điện thoại</dt><dd id="tk-sdt"></dd></div>
+          </dl>
+          <p class="muted small">Muốn đổi số điện thoại, bạn <a data-link="hoTro" href="#" target="_blank" rel="noopener">nhắn admin</a>.</p>
+        </div>
+
+        <form class="tk-box" id="tk-nhan-tien" novalidate>
+          <h2>Thông tin nhận tiền</h2>
+          <p class="muted small">Admin chuyển tiền hoàn vào tài khoản này khi bạn rút.</p>
+          <label class="fld"><span>Họ tên</span><input name="hoTen" autocomplete="name" maxlength="60" required /></label>
+          <label class="fld"><span>Ngân hàng hoặc ví (MoMo…)</span><input name="nganHang" list="ds-ngan-hang" maxlength="60" placeholder="Ví dụ: MoMo, Vietcombank" /></label>
+          <label class="fld"><span>Số tài khoản / số điện thoại ví</span><input name="soTk" inputmode="numeric" maxlength="30" autocomplete="off" /></label>
+          <label class="fld"><span>Chủ tài khoản (viết hoa, không dấu)</span><input name="chuTk" maxlength="60" autocomplete="off" placeholder="NGUYEN VAN A" /></label>
+          <button class="btn btn-grad btn-block" type="submit">Lưu thông tin</button>
+        </form>
+        <datalist id="ds-ngan-hang">
+          <option value="MoMo"></option><option value="ZaloPay"></option><option value="Vietcombank"></option>
+          <option value="MB Bank"></option><option value="Techcombank"></option><option value="VietinBank"></option>
+          <option value="BIDV"></option><option value="Agribank"></option><option value="ACB"></option>
+          <option value="VPBank"></option><option value="TPBank"></option><option value="Sacombank"></option>
+          <option value="VIB"></option><option value="HDBank"></option><option value="SHB"></option>
+        </datalist>
+      </div>
+
+      <ul class="menu-list">
+        <li><button type="button" data-action="open-guide"><span class="m-ico"><svg><use href="#i-info" /></svg></span>Hướng dẫn lấy link<svg class="chev"><use href="#i-chevron" /></svg></button></li>
+        <li><a href="#luu-y"><span class="m-ico"><svg><use href="#i-alert" /></svg></span>Lưu ý khi mua hàng<svg class="chev"><use href="#i-chevron" /></svg></a></li>
+        <li><button type="button" data-action="show-install"><span class="m-ico"><svg><use href="#i-download" /></svg></span>Cài lên màn hình chính<svg class="chev"><use href="#i-chevron" /></svg></button></li>
+        <li><a data-link="hoTro" href="#" target="_blank" rel="noopener"><span class="m-ico"><svg><use href="#i-chat" /></svg></span>Nhắn admin hỗ trợ<svg class="chev"><use href="#i-chevron" /></svg></a></li>
+        <li><a data-link="facebook" href="#" target="_blank" rel="noopener"><span class="m-ico"><svg><use href="#i-users" /></svg></span>Nhóm Facebook<svg class="chev"><use href="#i-chevron" /></svg></a></li>
+        <li id="tk-dang-xuat" hidden><button type="button" data-action="dang-xuat"><span class="m-ico"><svg><use href="#i-logout" /></svg></span>Đăng xuất<svg class="chev"><use href="#i-chevron" /></svg></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Chân trang ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#trang-chu"><img class="brand-logo" src="images/logo.png" alt="" width="44" height="44" /><span class="brand-text">NghienSanSale<em>.vn</em></span></a>
+        <p>Dán link mua sắm Shopee, Lazada, TikTok Shop để nhận lại tiền hoàn sau mỗi đơn thành công.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Danh mục</h4>
+          <a href="#trang-chu">Trang chủ</a>
+          <a href="#ma-giam-gia">Mã giảm giá</a>
+          <a href="#tin-tuc">Cẩm nang mua sắm</a>
+          <a href="#cach-lay-link">Hướng dẫn</a>
+          <a href="#luu-y">Lưu ý khi mua</a>
+        </div>
+        <div>
+          <h4>Cộng đồng</h4>
+          <a data-link="facebook" href="#" target="_blank" rel="noopener">Nhóm Facebook</a>
+          <a data-link="tiktok" href="#" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Nghiện Săn Sale. Tên Shopee, Lazada, TikTok Shop chỉ dùng để nói sàn được hỗ trợ; chúng tôi không phải đơn vị của các sàn này.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ===== Nút chat nổi ===== -->
+<a class="chat-fab" data-link="hoTro" href="#" target="_blank" rel="noopener" aria-label="Nhắn tin cho admin">
+  <svg><use href="#i-chat" /></svg>
+</a>
+
+<!-- ===== Thanh dưới (điện thoại) ===== -->
+<nav class="bottom-nav" aria-label="Điều hướng">
+  <a href="#trang-chu" data-nav="trang-chu"><svg><use href="#i-home" /></svg><span>Trang chủ</span></a>
+  <a href="#ma-giam-gia" data-nav="ma-giam-gia"><svg><use href="#i-ticket" /></svg><span>Mã giảm</span></a>
+  <button class="bn-center" type="button" data-action="focus-paste" aria-label="Dán link lấy hoàn tiền"><span><svg><use href="#i-link" /></svg></span><em>Dán link</em></button>
+  <a href="#vi" data-nav="vi"><svg><use href="#i-wallet" /></svg><span>Ví</span></a>
+  <a href="#tai-khoan" data-nav="tai-khoan"><svg><use href="#i-user" /></svg><span>Tôi</span></a>
+</nav>
+
+<!-- ===== Menu bên (drawer) ===== -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-backdrop" data-action="close-drawer"></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-head">
+      <a class="brand" href="#trang-chu" data-action="close-drawer"><img class="brand-logo" src="images/logo.png" alt="" width="44" height="44" /><span class="brand-text">NghienSanSale<em>.vn</em></span></a>
+      <button class="icon-btn icon-btn--sm" type="button" data-action="close-drawer" aria-label="Đóng menu"><svg><use href="#i-x" /></svg></button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#trang-chu" data-action="close-drawer"><svg><use href="#i-home" /></svg>Trang chủ</a>
+      <a href="#ma-giam-gia" data-action="close-drawer"><svg><use href="#i-ticket" /></svg>Mã giảm giá</a>
+      <a href="#tin-tuc" data-action="close-drawer"><svg><use href="#i-book" /></svg>Cẩm nang mua sắm</a>
+      <a href="#vi" data-action="close-drawer"><svg><use href="#i-wallet" /></svg>Ví hoàn tiền</a>
+      <a href="#tai-khoan" data-action="close-drawer"><svg><use href="#i-user" /></svg>Tài khoản</a>
+      <a href="#cach-lay-link" data-action="close-drawer"><svg><use href="#i-info" /></svg>Hướng dẫn</a>
+      <a href="#luu-y" data-action="close-drawer"><svg><use href="#i-alert" /></svg>Lưu ý khi mua</a>
+      <a href="#nhom-facebook" data-action="close-drawer"><svg><use href="#i-users" /></svg>Nhóm Facebook</a>
+    </nav>
+    <a class="btn btn-fb btn-block" data-link="facebook" href="#" target="_blank" rel="noopener"><svg><use href="#i-users" /></svg>Vào nhóm Facebook</a>
+  </aside>
+</div>
+
+<!-- ===== Hộp hướng dẫn lấy link ===== -->
+<div class="modal" id="guide" hidden>
+  <div class="modal-backdrop" data-action="close-guide"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-head">
+      <h2 id="guide-title">Cách lấy link sản phẩm</h2>
+      <button class="icon-btn icon-btn--sm" type="button" data-action="close-guide" aria-label="Đóng"><svg><use href="#i-x" /></svg></button>
+    </div>
+    <div class="chips chips--guide" role="tablist">
+      <button class="chip is-active" type="button" data-guide="shopee">Shopee</button>
+      <button class="chip" type="button" data-guide="lazada">Lazada</button>
+      <button class="chip" type="button" data-guide="tiktok">TikTok Shop</button>
+    </div>
+    <ol class="guide-steps" id="guide-steps"></ol>
+    <button class="btn btn-grad btn-block" type="button" data-action="guide-done">Đã hiểu, dán link ngay</button>
+  </div>
+</div>
+
+<!-- ===== Hộp đăng nhập / đăng ký ===== -->
+<div class="modal" id="auth" hidden>
+  <div class="modal-backdrop" data-action="close-auth"></div>
+  <div class="modal-panel auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-head">
+      <h2 id="auth-title">Đăng nhập</h2>
+      <button class="icon-btn icon-btn--sm" type="button" data-action="close-auth" aria-label="Đóng"><svg><use href="#i-x" /></svg></button>
+    </div>
+    <p class="auth-why" id="auth-why" hidden></p>
+
+    <!-- Bước 1: đăng nhập Google -->
+    <div class="auth-buoc" id="auth-google">
+      <p class="auth-lead">Đăng nhập hoặc tạo tài khoản chỉ với 1 chạm bằng <strong>Google</strong>. Lần đầu bạn nhập thêm số điện thoại.</p>
+      <div class="auth-gbtn" id="auth-gbtn" aria-live="polite"></div>
+      <div class="auth-webview" id="auth-webview" hidden>
+        <strong>Mở bằng Chrome hoặc Safari để đăng nhập Google</strong>
+        <p>Google không cho đăng nhập trong <span id="auth-app">ứng dụng này</span>. Bấm <b>⋯</b> ở góc trên, chọn <b>Mở bằng trình duyệt</b>, hoặc chép link rồi dán vào Chrome / Safari.</p>
+        <a class="btn btn-grad btn-block" id="auth-mo-chrome" href="#" hidden>Mở bằng Chrome</a>
+        <button class="btn btn-navy btn-block" type="button" data-action="copy-web-link"><svg><use href="#i-copy" /></svg>Chép link web</button>
+        <button class="link-btn link-btn--muted" type="button" data-action="google-van-thu">Vẫn thử đăng nhập ở đây</button>
+      </div>
+    </div>
+
+    <!-- Bước 2: số điện thoại (bắt buộc ở lần đầu) -->
+    <form class="auth-form" id="auth-sdt" novalidate hidden>
+      <div class="auth-chao">
+        <span class="top-user-ava" id="auth-ava"><svg><use href="#i-user" /></svg></span>
+        <div><strong id="auth-ten"></strong><span class="muted small" id="auth-email"></span></div>
+      </div>
+      <label class="fld"><span>Số điện thoại của bạn (bắt buộc)</span><input name="sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0912345678" /></label>
+      <p class="muted small">Để admin liên hệ khi trả tiền hoàn. Mỗi số chỉ dùng cho 1 tài khoản.</p>
+      <button class="btn btn-grad btn-block" type="submit" id="auth-sdt-nut">Hoàn tất đăng ký</button>
+      <button class="link-btn link-btn--muted" type="button" data-action="doi-google">Dùng tài khoản Google khác</button>
+    </form>
+
+    <p class="auth-err" id="auth-err" role="alert" hidden></p>
+    <p class="auth-foot muted small">Web chỉ lưu tên, email và số điện thoại của bạn để ghi nhận và trả tiền hoàn.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="data/tin-tuc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

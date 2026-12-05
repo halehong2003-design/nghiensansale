@@ -1,0 +1,38 @@
+# Tự lấy mã giảm giá mới 2 tiếng/lần rồi cập nhật lên web.
+# Muốn chạy ngay: vào tab Actions trên GitHub → "Lấy mã giảm giá" → Run workflow.
+name: Lấy mã giảm giá
+
+on:
+  schedule:
+    - cron: "7 */2 * * *"   # phút 7 của mỗi 2 tiếng (giờ quốc tế), tránh giờ chẵn GitHub hay bị trễ
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lay-ma-giam-gia
+  cancel-in-progress: false
+
+jobs:
+  lay-ma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lấy mã từ web nguồn
+        run: python3 tools/lay_ma_giam_gia.py
+
+      - name: Lưu lên web nếu có mã mới
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ma-giam-gia.json
+          if git diff --cached --quiet; then
+            echo "Không có mã mới."
+          else
+            git commit -m "Cập nhật mã giảm giá"
+            git pull --rebase
+            git push
+          fi
