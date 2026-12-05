@@ -254,11 +254,16 @@
     const hoan = sp && sp.hoaHong ? Math.floor((sp.hoaHong * chia) / 100) : 0; // đúng đến từng đồng, khớp số sàn báo
     const tyLe = sp && sp.tyLe ? (sp.tyLe * chia) / 100 : 0;
     const sub = $("#r-rate-sub");
-    if (hoan > 0) {
-      $("#r-rate-label").textContent = "Tiền hoàn dự kiến";
+    if (hoan > 0 && tyLe > 0) {
+      // % là số chính xác (khớp app sàn); số tiền chỉ ước tính vì sàn tính theo tiền khách trả lúc đặt
+      $("#r-rate-label").textContent = "Tỷ lệ hoàn";
+      $("#r-rate").textContent = phanTram(tyLe) + " giá trị đơn";
+      sub.textContent = "Ước tính khoảng " + tien(hoan) + " theo giá hiện tại";
+      sub.hidden = false;
+    } else if (hoan > 0) {
+      $("#r-rate-label").textContent = "Tiền hoàn ước tính";
       $("#r-rate").textContent = tien(hoan);
-      sub.textContent = tyLe ? "Hoàn " + phanTram(tyLe) + " giá sản phẩm" : "";
-      sub.hidden = !tyLe;
+      sub.hidden = true;
     } else if (tyLe > 0) {
       $("#r-rate-label").textContent = "Tỷ lệ hoàn";
       $("#r-rate").textContent = phanTram(tyLe);
