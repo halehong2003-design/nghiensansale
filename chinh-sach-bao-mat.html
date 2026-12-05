@@ -54,8 +54,9 @@
 
       <h2>1. Dữ liệu chúng tôi thu thập</h2>
       <ul>
-        <li><b>Từ tài khoản Google khi bạn đăng nhập:</b> tên, địa chỉ email, ảnh đại diện và mã định danh tài khoản Google. Chúng tôi không bao giờ nhận mật khẩu Google của bạn.</li>
-        <li><b>Số điện thoại di động</b> bạn nhập ở lần đăng nhập đầu tiên.</li>
+        <li><b>Khi bạn đăng ký:</b> họ và tên, địa chỉ email, số điện thoại di động và mật khẩu. Mật khẩu chỉ được lưu dưới dạng mã băm một chiều (PBKDF2), không ai đọc lại được, kể cả quản trị viên.</li>
+        <li><b>Tài khoản tạo trước ngày 06/12/2026 bằng Google:</b> tên, email, ảnh đại diện và mã định danh Google đã lưu từ trước. Web không còn dùng đăng nhập Google.</li>
+        <li><b>Chống spam:</b> địa chỉ IP khi bạn đăng ký hoặc đăng nhập, chỉ lưu dạng mã băm trong thời gian ngắn, dùng để chặn đăng ký hàng loạt và dò mật khẩu.</li>
         <li><b>Thông tin nhận tiền</b> nếu bạn tự điền: họ tên, ngân hàng hoặc ví điện tử, số tài khoản, tên chủ tài khoản.</li>
         <li><b>Mã thành viên</b> (dạng NSSxxxxxx) do web tạo cho bạn.</li>
         <li><b>Bình luận</b> bạn gửi ở các bài cẩm nang, kèm tên hiển thị.</li>
@@ -65,7 +66,7 @@
 
       <h2>2. Mục đích sử dụng</h2>
       <ul>
-        <li>Nhận ra bạn khi đăng nhập và giữ mã thành viên của bạn.</li>
+        <li>Nhận ra bạn khi đăng nhập (bằng email hoặc số điện thoại và mật khẩu) và giữ mã thành viên của bạn.</li>
         <li>Gắn mã thành viên vào link để biết đơn hàng nào là của bạn, từ đó tính và trả tiền hoàn.</li>
         <li>Liên hệ hỗ trợ và xác minh khi bạn rút tiền.</li>
         <li>Hiển thị và quản lý bình luận.</li>
@@ -75,7 +76,6 @@
       <h2>3. Chia sẻ dữ liệu</h2>
       <ul>
         <li><b>Sàn và nền tảng tiếp thị liên kết</b> (Shopee, Lazada, TikTok Shop, AccessTrade): chỉ nhận mã thành viên gắn trong link. Họ không nhận tên, email hay số điện thoại của bạn từ chúng tôi.</li>
-        <li><b>Google:</b> cung cấp dịch vụ đăng nhập.</li>
         <li><b>Cloudflare:</b> máy chủ và cơ sở dữ liệu lưu thông tin thành viên. <b>GitHub Pages:</b> lưu trữ trang web.</li>
         <li><b>Telegram:</b> khi có thành viên mới đăng ký hoặc bình luận mới, máy chủ gửi thông báo nội bộ (tên, email, số điện thoại, mã thành viên) cho quản trị viên qua bot Telegram riêng.</li>
         <li><b>Cơ quan nhà nước có thẩm quyền</b> khi pháp luật yêu cầu.</li>
@@ -102,7 +102,7 @@
         <li>Sửa thông tin nhận tiền bất cứ lúc nào. Muốn đổi số điện thoại, bạn nhắn admin.</li>
         <li>Yêu cầu xóa tài khoản và dữ liệu: <a data-link="hoTro" href="https://www.facebook.com/groups/616762932236833" target="_blank" rel="noopener">nhắn admin</a>.</li>
         <li>Đăng xuất bất cứ lúc nào. Xóa lịch sử link trên máy bằng nút “Xóa” ở trang <a href="./#vi">Ví</a>.</li>
-        <li>Gỡ quyền truy cập của web trong tài khoản Google: myaccount.google.com → Bảo mật → Kết nối với ứng dụng và dịch vụ của bên thứ ba.</li>
+        <li>Quên mật khẩu: <a data-link="hoTro" href="https://www.facebook.com/groups/616762932236833" target="_blank" rel="noopener">nhắn admin</a> để được đặt lại sau khi xác minh email và số điện thoại.</li>
       </ul>
 
       <h2>7. Trẻ em</h2>
@@ -119,12 +119,12 @@
       <h2>Privacy Policy (English summary)</h2>
       <p>Last updated: 6 December 2026. Nghien San Sale (“we”) is a cashback website: members paste product links from Shopee, Lazada and TikTok Shop, get our affiliate link, and receive part of the affiliate commission as cashback.</p>
       <ul>
-        <li><b>Data we collect:</b> name, email, profile picture and account ID from Google Sign-In (never your Google password); mobile phone number; payout details you choose to enter (name, bank or e-wallet, account number, account holder); your member ID; comments you post; product links you paste (results cached for up to 6 hours). Your browser stores your member ID, session and link history. We use no advertising cookies and no third-party analytics or trackers.</li>
+        <li><b>Data we collect:</b> when you sign up: full name, email, mobile phone number and password (stored only as a one-way PBKDF2 hash that nobody, including our admin, can read); for accounts created with Google Sign-In before 6 December 2026: the name, email, profile picture and Google account ID stored at that time (Google Sign-In is no longer used); your IP address at sign-up and log-in, stored only as a hash for a short time to block spam and password guessing; payout details you choose to enter (name, bank or e-wallet, account number, account holder); your member ID; comments you post; product links you paste (results cached for up to 6 hours). Your browser stores your member ID, session and link history. We use no advertising cookies and no third-party analytics or trackers.</li>
         <li><b>How we use it:</b> to identify you, tag your links with your member ID so orders can be matched to you, calculate and pay cashback, provide support and moderate comments. We do not sell personal data or use it for advertising.</li>
-        <li><b>Sharing:</b> shopping platforms and affiliate networks (Shopee, Lazada, TikTok Shop, AccessTrade) only receive your member ID inside the link. Service providers: Google (sign-in), Cloudflare (server and database), GitHub Pages (website hosting), Telegram (internal notifications to our admin about new sign-ups and comments). Authorities when required by law.</li>
+        <li><b>Sharing:</b> shopping platforms and affiliate networks (Shopee, Lazada, TikTok Shop, AccessTrade) only receive your member ID inside the link. Service providers: Cloudflare (server and database), GitHub Pages (website hosting), Telegram (internal notifications to our admin about new sign-ups and comments). Authorities when required by law.</li>
         <li><b>TikTok Shop data:</b> with the authorization of our own TikTok creator account, we use the TikTok Shop Affiliate Creator API to create affiliate sharing links and to read product title, image, price and commission. TikTok tokens are stored only on our server and never sent to browsers. We do not receive or store any personal data of TikTok buyers. The account owner can revoke access at any time in TikTok.</li>
         <li><b>Storage and security:</b> data is stored on Cloudflare and transferred over HTTPS. Sessions expire after 60 days. We keep data while your account is active and delete your account and related data within 30 days of your request.</li>
-        <li><b>Your rights:</b> view your data on the Account page, update payout details, ask us to change your phone number or delete your account by contacting the admin, sign out at any time, and remove our access in your Google Account settings.</li>
+        <li><b>Your rights:</b> view your data on the Account page, update payout details, ask us to change your phone number or delete your account by contacting the admin, reset a forgotten password through the admin, and sign out at any time.</li>
         <li><b>Children:</b> the website is not intended for anyone under 16.</li>
         <li><b>Contact:</b> message the admin through the Nghiện Săn Sale Facebook group: <a data-link="hoTro" href="https://www.facebook.com/groups/616762932236833" target="_blank" rel="noopener">facebook.com/groups/616762932236833</a>.</li>
       </ul>

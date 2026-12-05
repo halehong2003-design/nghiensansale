@@ -170,7 +170,7 @@
     // Web có máy chủ thì phải đăng nhập mới lấy link (tiền hoàn về đúng tài khoản)
     if (canDangNhap()) {
       choLink = true;
-      moAuth("Đăng nhập bằng Google để tiền hoàn về đúng tài khoản của bạn. Xong bước này link sẽ hiện ngay.");
+      moAuth("Đăng ký hoặc đăng nhập để tiền hoàn về đúng tài khoản của bạn. Xong bước này link sẽ hiện ngay.");
       return;
     }
 
@@ -353,11 +353,11 @@
 
   /* =====================================================================
      TÀI KHOẢN (chỉ có khi config.mayChu có địa chỉ máy chủ)
-     Chỉ đăng nhập bằng Google. Lần đầu bắt buộc nhập số điện thoại.
+     Đăng ký bằng họ tên, email, số điện thoại và mật khẩu (thay Google từ 06/12/2026).
      ===================================================================== */
   let choLink = false; // khách dán link lúc chưa đăng nhập: đăng nhập xong thì lấy link luôn
 
-  // Đăng nhập xong = có tài khoản Google VÀ đã có số điện thoại
+  // Đăng nhập xong = có tài khoản VÀ đã có số điện thoại
   const daVao = () => !!(tv && tv.sdt);
   const canDangNhap = () => !!MAY_CHU() && C.batBuocDangNhap !== false && !daVao();
 
@@ -372,7 +372,7 @@
       const res = await fetch(MAY_CHU() + duong, opt);
       const data = await res.json().catch(() => null);
       // Phiên hết hạn / bị đăng xuất ở máy khác
-      if (res.status === 401 && phien && !/\/google$/.test(duong)) datPhien("", null);
+      if (res.status === 401 && phien && !/\/(dang-nhap|dang-ky)$/.test(duong)) datPhien("", null);
       return data && typeof data === "object" ? data : { ok: false, loi: "Máy chủ trả lời lạ, thử lại sau." };
     } catch {
       return { ok: false, loi: "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." };
@@ -389,7 +389,7 @@
     veGhiBL();
   }
 
-  // Ảnh Google trong vòng tròn (không có ảnh thì giữ biểu tượng người)
+  // Ảnh đại diện trong vòng tròn (tài khoản Google cũ; không có ảnh thì giữ biểu tượng người)
   function veAnh(hop, anh) {
     if (!hop) return;
     let img = hop.querySelector(".ava-anh");
@@ -432,138 +432,94 @@
     });
   }
 
-  /* ---------- Hộp đăng nhập: bước 1 Google, bước 2 số điện thoại ---------- */
+  /* ---------- Hộp đăng ký / đăng nhập (email + mật khẩu, thay Google từ 06/12/2026) ---------- */
   function baoLoiAuth(msg) {
     $("#auth-err").textContent = msg;
     $("#auth-err").hidden = !msg;
   }
 
-  // Zalo, Facebook, Messenger, Instagram, TikTok… mở web trong trình duyệt riêng của app:
-  // Google chặn đăng nhập ở đó (lỗi 403 disallowed_useragent).
-  function trinhDuyetTrongApp() {
-    const ua = navigator.userAgent || "";
-    const ds = [
-      [/Zalo/i, "Zalo"],
-      [/FBAN\/Messenger|FB_IAB\/MESSENGER|MessengerForiOS|MessengerLite/i, "Messenger"],
-      [/FBAN|FBAV|FB_IAB|FBIOS/i, "Facebook"],
-      [/Instagram/i, "Instagram"],
-      [/musical_ly|BytedanceWebview|TikTok|trill_/i, "TikTok"],
-      [/Line\//i, "LINE"],
-      [/; wv\)/i, ""],
-    ];
-    for (const [re, ten] of ds) if (re.test(ua)) return { ten };
-    return null;
-  }
-
-  let vanThuGoogle = false; // khách bấm "Vẫn thử đăng nhập ở đây"
-
-  function hienBuocAuth() {
+  // buoc: "dk" (đăng ký), "vao" (đăng nhập); tài khoản Google cũ chưa có số điện thoại thì hiện bước số điện thoại
+  let buocAuth = "dk";
+  function hienBuocAuth(buoc) {
+    if (buoc) buocAuth = buoc;
     const canSdt = !!(MAY_CHU() && tv && !tv.sdt && phien);
-    $("#auth-google").hidden = canSdt;
-    $("#auth-sdt").hidden = !canSdt;
-    $("#auth-title").textContent = canSdt ? "Thêm số điện thoại" : "Đăng nhập";
-    if (canSdt) {
+    const b = canSdt ? "sdt" : buocAuth;
+    $("#auth-dk").hidden = b !== "dk";
+    $("#auth-vao").hidden = b !== "vao";
+    $("#auth-sdt").hidden = b !== "sdt";
+    $("#auth-title").textContent = b === "dk" ? "Đăng ký tài khoản" : b === "vao" ? "Đăng nhập" : "Thêm số điện thoại";
+    $("#auth-phu").textContent = b === "dk"
+      ? "Tạo tài khoản Nghiện Săn Sale để nhận lại tiền hoàn mỗi đơn mua hàng"
+      : b === "vao" ? "Chào mừng bạn quay lại Nghiện Săn Sale" : "Để admin liên hệ khi trả tiền hoàn";
+    $("#auth-huy").setAttribute("href", b === "vao" ? "#i-login" : "#i-user-plus");
+    baoLoiAuth("");
+    if (b === "sdt") {
       $("#auth-ten").textContent = tv.hoTen || "";
       $("#auth-email").textContent = tv.email || "";
       veAnh($("#auth-ava"), tv.anh);
-      setTimeout(() => $("#auth-sdt").elements.sdt.focus({ preventScroll: true }), 60);
-      return;
     }
-    const app = vanThuGoogle ? null : trinhDuyetTrongApp();
-    $("#auth-webview").hidden = !app;
-    $("#auth-gbtn").hidden = !!app;
-    if (app) {
-      $("#auth-app").textContent = app.ten ? "ứng dụng " + app.ten : "ứng dụng này";
-      const nut = $("#auth-mo-chrome");
-      nut.hidden = !/Android/i.test(navigator.userAgent);
-      nut.href = "intent://" + location.host + location.pathname + location.search +
-        "#Intent;scheme=" + location.protocol.replace(":", "") + ";package=com.android.chrome;S.browser_fallback_url=" +
-        encodeURIComponent(location.href.split("#")[0]) + ";end";
-      return;
-    }
-    veNutGoogle();
+    const o = $("#auth-" + b).querySelector("input");
+    setTimeout(() => o && o.focus({ preventScroll: true }), 60);
   }
 
-  function moAuth(lyDo = "") {
+  function moAuth(lyDo = "", buoc) {
     if (!MAY_CHU()) return;
-    baoLoiAuth("");
     $("#auth-why").textContent = lyDo;
     $("#auth-why").hidden = !lyDo;
     mo("#auth");
-    hienBuocAuth();
+    // Máy này từng đăng nhập thì mở sẵn ô đăng nhập, khách mới thì mở ô đăng ký
+    hienBuocAuth(buoc || (store.get("nss_da_co_tk", false) ? "vao" : "dk"));
   }
 
-  // Tải thư viện nút Google khi cần (không làm chậm trang chủ)
-  let taiGoogleHua = null;
-  function taiGoogle() {
-    if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
-    if (!taiGoogleHua) {
-      taiGoogleHua = new Promise((xong, loi) => {
-        const s = document.createElement("script");
-        s.src = "https://accounts.google.com/gsi/client";
-        s.async = true;
-        s.onload = xong;
-        s.onerror = () => { taiGoogleHua = null; s.remove(); loi(new Error("gsi")); };
-        document.head.appendChild(s);
-      });
-    }
-    return taiGoogleHua;
+  // Nút con mắt: hiện / ẩn mật khẩu
+  function xemMatKhau(nut) {
+    const o = nut.parentElement.querySelector("input");
+    const hien = o.type === "password";
+    o.type = hien ? "text" : "password";
+    nut.querySelector("use").setAttribute("href", hien ? "#i-eye-off" : "#i-eye");
+    nut.setAttribute("aria-label", hien ? "Ẩn mật khẩu" : "Hiện mật khẩu");
   }
 
-  let daKhoiTaoGoogle = false;
-  async function veNutGoogle() {
-    const hop = $("#auth-gbtn");
-    const id = String(C.googleClientId || "").trim();
-    if (!id) {
-      hop.textContent = "";
-      return baoLoiAuth("Web chưa cài Google Client ID (config.js → googleClientId). Bạn nhắn admin nhé.");
-    }
-    if (!hop.firstElementChild) hop.innerHTML = '<span class="spin" aria-label="Đang tải nút Google"></span>';
-    try {
-      await taiGoogle();
-    } catch {
-      hop.textContent = "";
-      return baoLoiAuth("Không tải được nút Google. Kiểm tra mạng rồi mở lại nhé.");
-    }
-    if (!daKhoiTaoGoogle) {
-      google.accounts.id.initialize({
-        client_id: id,
-        callback: xongGoogle,
-        ux_mode: "popup",
-        auto_select: false,
-        cancel_on_tap_outside: true,
-        context: "signin",
-        itp_support: true,
-      });
-      daKhoiTaoGoogle = true;
-    }
-    if ($("#auth").hidden || $("#auth-gbtn").hidden) return;
-    hop.textContent = "";
-    google.accounts.id.renderButton(hop, {
-      type: "standard",
-      theme: "outline",
-      size: "large",
-      text: "continue_with",
-      shape: "pill",
-      logo_alignment: "left",
-      locale: "vi",
-      width: Math.max(220, Math.min(360, hop.clientWidth || 320)),
-    });
-  }
-
-  // Google trả về "credential": gửi lên máy chủ để kiểm tra và lấy phiên đăng nhập
-  async function xongGoogle(r) {
-    if (!r || !r.credential) return baoLoiAuth("Chưa đăng nhập được Google, bạn thử lại nhé.");
+  async function guiAuth(form, nut, duong, body) {
+    nut.disabled = true;
     baoLoiAuth("");
-    const hop = $("#auth-gbtn");
-    hop.classList.add("is-cho");
-    const kq = await goiTk("/tai-khoan/google", { credential: r.credential, maCu: MA_MAY });
-    hop.classList.remove("is-cho");
+    const kq = await goiTk(duong, body);
+    nut.disabled = false;
     if (!kq.ok) return baoLoiAuth(kq.loi || "Có lỗi, bạn thử lại sau.");
+    store.set("nss_da_co_tk", true);
     datPhien(kq.phien, kq.tv);
-    if (!kq.tv.sdt) return hienBuocAuth(); // lần đầu: nhập số điện thoại
-    xongDangNhap("Chào " + kq.tv.hoTen + "!");
+    form.reset();
+    form.querySelectorAll("input[type=text][name^=matKhau]").forEach((o) => (o.type = "password"));
+    if (!kq.tv.sdt) return hienBuocAuth(); // tài khoản Google cũ: nhập số điện thoại
+    return kq;
   }
+
+  $("#auth-dk").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const v = Object.fromEntries(new FormData(f));
+    const hoTen = v.hoTen.trim().replace(/\s+/g, " ");
+    const email = v.email.trim().toLowerCase();
+    const sdt = chuanSdt(v.sdt);
+    if (hoTen.length < 2) return baoLoiAuth("Bạn nhập họ và tên nhé.");
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return baoLoiAuth("Email chưa đúng, ví dụ tenban@gmail.com.");
+    if (!sdt) return baoLoiAuth("Số điện thoại chưa đúng. Nhập 10 số, ví dụ 0912345678.");
+    if (v.matKhau.length < 6) return baoLoiAuth("Mật khẩu cần ít nhất 6 ký tự.");
+    if (v.matKhau !== v.matKhau2) return baoLoiAuth("Hai mật khẩu chưa giống nhau, bạn nhập lại nhé.");
+    if (!f.elements.dongY.checked) return baoLoiAuth("Bạn tick vào ô đồng ý với chính sách để đăng ký nhé.");
+    const kq = await guiAuth(f, $("#auth-dk-nut"), "/tai-khoan/dang-ky", { hoTen, email, sdt, matKhau: v.matKhau, maCu: MA_MAY });
+    if (kq) xongDangNhap("Đăng ký xong! Mã thành viên của bạn: " + kq.tv.ma);
+  });
+
+  $("#auth-vao").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const tk = f.elements.tk.value.trim();
+    const matKhau = f.elements.matKhau.value;
+    if (!tk || !matKhau) return baoLoiAuth("Bạn nhập email (hoặc số điện thoại) và mật khẩu nhé.");
+    const kq = await guiAuth(f, $("#auth-vao-nut"), "/tai-khoan/dang-nhap", { tk, matKhau });
+    if (kq) xongDangNhap("Chào " + kq.tv.hoTen + "!");
+  });
 
   function xongDangNhap(loiChao) {
     dong("#auth");
@@ -597,7 +553,7 @@
     const kq = await goiTk("/tai-khoan/sdt", { sdt });
     nut.disabled = false;
     if (!kq.ok) {
-      if (!phien) hienBuocAuth(); // phiên hết hạn: quay lại bước Google
+      if (!phien) hienBuocAuth("vao"); // phiên hết hạn: đăng nhập lại
       return baoLoiAuth(kq.loi || "Chưa lưu được, bạn thử lại sau.");
     }
     datPhien(phien, kq.tv);
@@ -622,15 +578,13 @@
   async function dangXuat(im) {
     if (phien) await goiTk("/tai-khoan/dang-xuat", {});
     datPhien("", null);
-    try { google.accounts.id.disableAutoSelect(); } catch { /* chưa tải nút Google */ }
     if (im !== true) toast("Đã đăng xuất");
   }
 
-  // Bước số điện thoại: "Dùng tài khoản Google khác"
-  async function doiGoogle() {
+  // Bước số điện thoại: "Dùng tài khoản khác"
+  async function doiTaiKhoan() {
     await dangXuat(true);
-    baoLoiAuth("");
-    hienBuocAuth();
+    hienBuocAuth("vao");
   }
 
   // Mở web: hỏi lại máy chủ thông tin tài khoản mới nhất
@@ -1177,7 +1131,7 @@
     try { await navigator.share({ title: b.tieuDe, text: b.moTa, url: urlBai(b) }); } catch { /* khách bấm hủy */ }
   }
 
-  /* ---------- Bình luận (chỉ thành viên đã đăng nhập Google) ---------- */
+  /* ---------- Bình luận (chỉ thành viên đã đăng nhập) ---------- */
   let dsBL = [];
   let choBinhLuan = false; // bấm gửi lúc chưa đăng nhập: đăng nhập xong thì gửi luôn
 
@@ -1219,7 +1173,7 @@
       ? "Bình luận sẽ mở khi web chạy chính thức."
       : daVao()
         ? "Bình luận với tên " + tv.hoTen + "."
-        : "Cần đăng nhập Google để bình luận. Tên Google của bạn sẽ hiện công khai.";
+        : "Cần đăng nhập để bình luận. Họ tên của bạn sẽ hiện công khai.";
   }
 
   function veBinhLuan(dangTai) {
@@ -1263,7 +1217,7 @@
     }
     if (!daVao()) {
       choBinhLuan = true;
-      moAuth("Đăng nhập bằng Google để gửi bình luận.");
+      moAuth("Đăng nhập để gửi bình luận.");
       return;
     }
     const nut = $("#bl-gui");
@@ -1337,9 +1291,9 @@
     "chep-link-bai": () => baiDangXem && saoChep(urlBai(baiDangXem), "Đã sao chép link bài viết"),
     "chia-khac": chiaSeKhac,
     "dang-xuat": dangXuat,
-    "doi-google": doiGoogle,
-    "google-van-thu": () => { vanThuGoogle = true; hienBuocAuth(); },
-    "copy-web-link": () => saoChep(location.href.split("#")[0], "Đã chép link. Mở Chrome hoặc Safari rồi dán vào ô địa chỉ nhé"),
+    "doi-tk": doiTaiKhoan,
+    "auth-dk": () => ($("#auth").hidden ? moAuth("", "dk") : hienBuocAuth("dk")),
+    "auth-vao": () => ($("#auth").hidden ? moAuth("", "vao") : hienBuocAuth("vao")),
     "clear-history": () => { store.set("nss_history", []); veLichSu(); toast("Đã xóa lịch sử link"); },
     "close-install": () => { $("#install-card").hidden = true; store.set("nss_install_closed", Date.now()); },
     "show-install": () => hienCai(promptCai ? "android" : "ios", true),
@@ -1366,6 +1320,7 @@
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-action]");
     if (!el) return;
+    if (el.dataset.action === "xem-mk") { e.preventDefault(); xemMatKhau(el); return; }
     const fn = HANH_DONG[el.dataset.action];
     if (!fn) return;
     if (el.tagName === "A" && el.dataset.action === "close-drawer") { fn(); return; }

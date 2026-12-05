@@ -144,6 +144,11 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z" /></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" /></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.2 3.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /><path d="m2 2 20 20" /></symbol>
     <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9" /><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" /><path d="M5 12v8h14v-8" /></symbol>
   </g>
 </svg>
@@ -748,10 +753,11 @@
       <div class="tk-khach" id="tk-khach" hidden>
         <div>
           <strong>Đăng nhập để nhận tiền hoàn</strong>
-          <p>Đăng nhập bằng Google, lần đầu nhập thêm số điện thoại. Tài khoản giữ mã thành viên và thông tin nhận tiền của bạn, đổi điện thoại vẫn không mất.</p>
+          <p>Đăng ký bằng email, số điện thoại và mật khẩu. Tài khoản giữ mã thành viên và thông tin nhận tiền của bạn, đổi điện thoại vẫn không mất.</p>
         </div>
         <div class="tk-khach-btns">
-          <button class="btn btn-grad btn-block" type="button" data-action="open-auth">Đăng nhập bằng Google</button>
+          <button class="btn btn-grad btn-block" type="button" data-action="auth-dk">Đăng ký tài khoản</button>
+          <button class="btn btn-soft btn-block" type="button" data-action="auth-vao">Đăng nhập</button>
         </div>
       </div>
 
@@ -771,7 +777,7 @@
         <div class="tk-box">
           <h2>Thông tin đăng nhập</h2>
           <dl class="tk-dl">
-            <div><dt>Google</dt><dd id="tk-email"></dd></div>
+            <div><dt>Email</dt><dd id="tk-email"></dd></div>
             <div><dt>Số điện thoại</dt><dd id="tk-sdt"></dd></div>
           </dl>
           <p class="muted small">Muốn đổi số điện thoại, bạn <a data-link="hoTro" href="#" target="_blank" rel="noopener">nhắn admin</a>.</p>
@@ -894,26 +900,46 @@
 <div class="modal" id="auth" hidden>
   <div class="modal-backdrop" data-action="close-auth"></div>
   <div class="modal-panel auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-    <div class="modal-head">
-      <h2 id="auth-title">Đăng nhập</h2>
-      <button class="icon-btn icon-btn--sm" type="button" data-action="close-auth" aria-label="Đóng"><svg><use href="#i-x" /></svg></button>
+    <button class="icon-btn icon-btn--sm auth-dong" type="button" data-action="close-auth" aria-label="Đóng"><svg><use href="#i-x" /></svg></button>
+    <div class="auth-dau">
+      <span class="auth-huy"><svg><use id="auth-huy" href="#i-user-plus" /></svg></span>
+      <h2 id="auth-title">Đăng ký tài khoản</h2>
+      <p class="auth-phu" id="auth-phu">Tạo tài khoản Nghiện Săn Sale để nhận lại tiền hoàn mỗi đơn mua hàng</p>
     </div>
     <p class="auth-why" id="auth-why" hidden></p>
 
-    <!-- Bước 1: đăng nhập Google -->
-    <div class="auth-buoc" id="auth-google">
-      <p class="auth-lead">Đăng nhập hoặc tạo tài khoản chỉ với 1 chạm bằng <strong>Google</strong>. Lần đầu bạn nhập thêm số điện thoại.</p>
-      <div class="auth-gbtn" id="auth-gbtn" aria-live="polite"></div>
-      <div class="auth-webview" id="auth-webview" hidden>
-        <strong>Mở bằng Chrome hoặc Safari để đăng nhập Google</strong>
-        <p>Google không cho đăng nhập trong <span id="auth-app">ứng dụng này</span>. Bấm <b>⋯</b> ở góc trên, chọn <b>Mở bằng trình duyệt</b>, hoặc chép link rồi dán vào Chrome / Safari.</p>
-        <a class="btn btn-grad btn-block" id="auth-mo-chrome" href="#" hidden>Mở bằng Chrome</a>
-        <button class="btn btn-navy btn-block" type="button" data-action="copy-web-link"><svg><use href="#i-copy" /></svg>Chép link web</button>
-        <button class="link-btn link-btn--muted" type="button" data-action="google-van-thu">Vẫn thử đăng nhập ở đây</button>
-      </div>
-    </div>
+    <!-- Đăng ký -->
+    <form class="auth-form" id="auth-dk" novalidate>
+      <label class="fld"><span>Họ và tên</span>
+        <span class="o-nhap"><svg><use href="#i-user" /></svg><input name="hoTen" autocomplete="name" maxlength="60" placeholder="Nguyễn Văn A" /></span></label>
+      <label class="fld"><span>Địa chỉ Email</span>
+        <span class="o-nhap"><svg><use href="#i-mail" /></svg><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tenban@gmail.com" /></span></label>
+      <label class="fld"><span>Số điện thoại</span>
+        <span class="o-nhap"><svg><use href="#i-phone" /></svg><input name="sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0987654321" /></span></label>
+      <label class="fld"><span>Mật khẩu</span>
+        <span class="o-nhap"><svg><use href="#i-lock" /></svg><input name="matKhau" type="password" autocomplete="new-password" maxlength="100" placeholder="Ít nhất 6 ký tự" />
+          <button class="o-mat" type="button" data-action="xem-mk" aria-label="Hiện mật khẩu"><svg><use href="#i-eye" /></svg></button></span></label>
+      <label class="fld"><span>Xác nhận mật khẩu</span>
+        <span class="o-nhap"><svg><use href="#i-shield" /></svg><input name="matKhau2" type="password" autocomplete="new-password" maxlength="100" placeholder="Nhập lại mật khẩu trên" />
+          <button class="o-mat" type="button" data-action="xem-mk" aria-label="Hiện mật khẩu"><svg><use href="#i-eye" /></svg></button></span></label>
+      <label class="auth-dong-y"><input name="dongY" type="checkbox" /><span>Tôi đồng ý với <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> và cách nhận tiền hoàn của Nghiện Săn Sale.</span></label>
+      <button class="btn btn-grad btn-block" type="submit" id="auth-dk-nut">Đăng ký tài khoản</button>
+      <p class="auth-chuyen">Đã có tài khoản? <button type="button" data-action="auth-vao">Đăng nhập tại đây</button></p>
+    </form>
 
-    <!-- Bước 2: số điện thoại (bắt buộc ở lần đầu) -->
+    <!-- Đăng nhập -->
+    <form class="auth-form" id="auth-vao" novalidate hidden>
+      <label class="fld"><span>Email hoặc số điện thoại</span>
+        <span class="o-nhap"><svg><use href="#i-mail" /></svg><input name="tk" autocomplete="username" maxlength="120" placeholder="tenban@gmail.com" /></span></label>
+      <label class="fld"><span>Mật khẩu</span>
+        <span class="o-nhap"><svg><use href="#i-lock" /></svg><input name="matKhau" type="password" autocomplete="current-password" maxlength="100" placeholder="Mật khẩu của bạn" />
+          <button class="o-mat" type="button" data-action="xem-mk" aria-label="Hiện mật khẩu"><svg><use href="#i-eye" /></svg></button></span></label>
+      <p class="auth-quen">Quên mật khẩu? <a data-link="hoTro" href="#" target="_blank" rel="noopener">Nhắn admin</a></p>
+      <button class="btn btn-grad btn-block" type="submit" id="auth-vao-nut">Đăng nhập</button>
+      <p class="auth-chuyen">Chưa có tài khoản? <button type="button" data-action="auth-dk">Đăng ký ngay</button></p>
+    </form>
+
+    <!-- Tài khoản Google cũ chưa có số điện thoại -->
     <form class="auth-form" id="auth-sdt" novalidate hidden>
       <div class="auth-chao">
         <span class="top-user-ava" id="auth-ava"><svg><use href="#i-user" /></svg></span>
@@ -922,7 +948,7 @@
       <label class="fld"><span>Số điện thoại của bạn (bắt buộc)</span><input name="sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0912345678" /></label>
       <p class="muted small">Để admin liên hệ khi trả tiền hoàn. Mỗi số chỉ dùng cho 1 tài khoản.</p>
       <button class="btn btn-grad btn-block" type="submit" id="auth-sdt-nut">Hoàn tất đăng ký</button>
-      <button class="link-btn link-btn--muted" type="button" data-action="doi-google">Dùng tài khoản Google khác</button>
+      <button class="link-btn link-btn--muted" type="button" data-action="doi-tk">Dùng tài khoản khác</button>
     </form>
 
     <p class="auth-err" id="auth-err" role="alert" hidden></p>
