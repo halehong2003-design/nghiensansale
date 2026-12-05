@@ -3,3 +3,5 @@ may-chu/
 data/du-lieu-mau.js
 __pycache__/
 *.pyc
+# Hồ sơ nộp TikTok (riêng tư, không đưa lên mạng)
+ho-so-tiktok/

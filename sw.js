@@ -1,6 +1,6 @@
 /* Giúp web mở được như app và vẫn hiện khi mạng yếu.
    Luôn lấy bản mới trên mạng trước, mất mạng mới dùng bản đã lưu. */
-const CACHE = "nss-v10";
+const CACHE = "nss-v11";
 const FILES = [
   "./",
   "index.html",
