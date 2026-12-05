@@ -245,6 +245,9 @@
       $("#r-name").textContent = sp.ten;
       $("#r-gia").textContent = sp.gia ? tien(sp.gia) : "";
       $("#r-gia-box").hidden = !sp.gia;
+      const goc = $("#r-gia-goc"); // giá gốc gạch ngang khi đang giảm giá
+      goc.textContent = sp.gia && sp.giaGoc > sp.gia ? tien(sp.giaGoc) : "";
+      goc.hidden = !goc.textContent;
     }
 
     // Tiền hoàn: chính xác nếu máy chủ trả hoa hồng, không thì ước tính theo khoảng %
