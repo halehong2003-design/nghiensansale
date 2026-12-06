@@ -1,6 +1,6 @@
 /* Giúp web mở được như app và vẫn hiện khi mạng yếu.
    Luôn lấy bản mới trên mạng trước, mất mạng mới dùng bản đã lưu. */
-const CACHE = "nss-v17";
+const CACHE = "nss-v18";
 const FILES = [
   "./",
   "index.html",
@@ -9,7 +9,7 @@ const FILES = [
   "config.js",
   "data/tin-tuc.js",
   "manifest.webmanifest",
-  "images/logo.png",
+  "images/logo-128.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png",

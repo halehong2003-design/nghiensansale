@@ -187,7 +187,7 @@
     if (MAY_CHU() && (SAN_MAY_CHU.includes(san) || rutGon)) {
       $("#r-title").textContent = "Đang kiểm tra link " + ten;
       hienKhoi("loading");
-      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      cuonToiKetQua();
       hoiMayChu(san, sanPham).then((kq) => {
         if (lan !== lanDan || result.hidden) return; // khách đã dán link khác hoặc đóng
         if (san === "shopee") {
@@ -204,6 +204,19 @@
       return;
     }
     hienKetQua(san, sanPham, taoLink(san, sanPham));
+  }
+
+  // Cuộn để thấy trọn thẻ kết quả: đầu thẻ nằm ngay dưới thanh trên (không bị che),
+  // trên điện thoại thì nút "Mở ... mua hàng" hiện luôn, khỏi phải cuộn tìm.
+  function cuonToiKetQua() {
+    const the = $("#paste-card");
+    const r = the.getBoundingClientRect();
+    const tren = $(".topbar").offsetHeight + 8;
+    const nav = $(".bottom-nav");
+    const duoi = window.innerHeight - (nav && nav.offsetParent ? nav.offsetHeight : 0) - 8;
+    if (r.top >= tren && r.bottom <= duoi) return; // đã thấy trọn thì thôi
+    const muot = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: r.top - tren, behavior: muot ? "smooth" : "auto" });
   }
 
   async function hoiMayChu(san, sanPham) {
@@ -285,7 +298,7 @@
     $("#r-open-text").textContent = "Mở " + ten + " mua hàng";
 
     luuLichSu({ san, sanPham, link: kq.link, ten: coSp ? sp.ten : "", t: Date.now() });
-    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    cuonToiKetQua();
   }
 
   function hienLoi(tieuDe, noiDung) {
@@ -1150,7 +1163,7 @@
   function veMotBL(c) {
     const tl = c.traLoi
       ? `<div class="bv-bl-tl">
-          <div class="bv-bl-dau"><img src="images/logo.png" alt="" width="22" height="22" /><b>NghienSanSale</b><span class="bv-bl-qtv">Quản trị viên</span>${c.traLoiLuc ? `<time>${lucTruoc(c.traLoiLuc)}</time>` : ""}</div>
+          <div class="bv-bl-dau"><img src="images/logo-128.png" alt="" width="22" height="22" /><b>NghienSanSale</b><span class="bv-bl-qtv">Quản trị viên</span>${c.traLoiLuc ? `<time>${lucTruoc(c.traLoiLuc)}</time>` : ""}</div>
           <p>${doanVan(c.traLoi)}</p>
         </div>`
       : "";
@@ -1263,7 +1276,7 @@
     if (dich) setTimeout(() => dich.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
     else window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", dieuHuong);
+  window.addEventListener("hashchange", () => { document.body.classList.add("chuyen-trang"); dieuHuong(); });
 
   function oDanLink() {
     if (location.hash && location.hash !== "#trang-chu") location.hash = "#trang-chu";
@@ -1328,6 +1341,17 @@
     fn();
   });
 
+  // Bấm lại link tới một mục đang mở (vd "Lưu ý khi mua" lần 2): địa chỉ không đổi nên phải tự cuộn
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || !location.hash || a.getAttribute("href") !== location.hash) return;
+    const dich = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!dich || dich.classList.contains("view")) return;
+    e.preventDefault();
+    if (!$("#drawer").hidden) dong("#drawer");
+    dich.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   /* =====================================================================
      HIỆU ỨNG 3D
      ===================================================================== */
@@ -1373,6 +1397,19 @@
       });
   }
 
+  // Nút chat nổi: cuộn xuống thì thu lại cho khỏi che chữ, cuộn lên thì hiện lại
+  function nutChatTuAn() {
+    const fab = $(".chat-fab");
+    if (!fab) return;
+    let yCu = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (Math.abs(y - yCu) < 10) return;
+      fab.classList.toggle("is-an", y > yCu && y > 160);
+      yCu = y;
+    }, { passive: true });
+  }
+
   /* ---------- Chạy ---------- */
   dienConfig();
   veTinTuc();
@@ -1383,6 +1420,7 @@
   veLichSu();
   dieuHuong();
   hienDan();
+  nutChatTuAn();
   taiMaTuDong();
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

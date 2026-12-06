@@ -157,7 +157,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#trang-chu" aria-label="NghienSanSale.vn – Trang chủ">
-      <img class="brand-logo" src="images/logo.png" alt="" width="44" height="44" />
+      <img class="brand-logo" src="images/logo-128.png" alt="" width="44" height="44" />
       <span class="brand-text">NghienSanSale<em>.vn</em></span>
     </a>
     <nav class="topnav" aria-label="Menu chính">
@@ -289,7 +289,7 @@
             <label class="paste-label" for="paste-input">Link sản phẩm</label>
             <div class="paste-field">
               <svg class="paste-ico"><use href="#i-link" /></svg>
-              <input id="paste-input" type="text" inputmode="url" placeholder="Dán link Shopee, Lazada, TikTok Shop…" aria-describedby="paste-error" />
+              <input id="paste-input" type="text" inputmode="url" placeholder="Dán link sản phẩm…" aria-label="Link sản phẩm Shopee, Lazada hoặc TikTok Shop" aria-describedby="paste-error" />
               <button class="paste-btn" type="button" data-action="paste" aria-label="Dán từ bộ nhớ tạm">
                 <svg><use href="#i-clipboard" /></svg><span>Dán</span>
               </button>
@@ -298,9 +298,12 @@
             <button class="btn btn-grad btn-block" type="submit">
               <svg><use href="#i-zap" /></svg> Lấy link hoàn tiền
             </button>
-            <button class="link-btn" type="button" data-action="open-guide">
-              <svg><use href="#i-info" /></svg> Bạn chưa biết cách lấy link?
-            </button>
+            <div class="link-hang">
+              <button class="link-btn" type="button" data-action="open-guide">
+                <svg><use href="#i-info" /></svg> Chưa biết cách lấy link?
+              </button>
+              <a class="link-btn link-btn--phu" href="#luu-y"><svg><use href="#i-alert" /></svg> Lưu ý khi mua</a>
+            </div>
           </form>
 
           <!-- Kết quả -->
@@ -322,20 +325,19 @@
             </div>
 
             <div id="r-ready">
-              <!-- Thẻ sản phẩm: ảnh to, tên đầy đủ, giá (khi máy chủ trả thông tin) -->
+              <!-- Thẻ sản phẩm gọn (khi máy chủ trả thông tin): ảnh nhỏ bên trái, tên + giá bên phải,
+                   để trên điện thoại thấy ngay nút "Mở ... mua hàng" mà không phải cuộn -->
               <div class="r-product" id="r-product" hidden>
                 <div class="r-img-wrap" id="r-img-wrap">
-                  <img id="r-img" alt="" width="480" height="480" referrerpolicy="no-referrer" />
+                  <img id="r-img" alt="" width="240" height="240" referrerpolicy="no-referrer" />
                 </div>
-                <span class="r-badge"><svg><use href="#i-cart" /></svg> Sản phẩm hợp lệ nhận hoàn tiền</span>
-                <strong class="r-name" id="r-name"></strong>
-                <div class="r-stat" id="r-gia-box">
-                  <span class="r-stat-ico"><svg><use href="#i-tag" /></svg></span>
-                  <div>
-                    <span class="r-stat-label">Giá bán hiện tại</span>
-                    <strong class="r-stat-val" id="r-gia"></strong>
+                <div class="r-sp">
+                  <strong class="r-name" id="r-name"></strong>
+                  <div class="r-gia-dong" id="r-gia-box">
+                    <strong class="r-gia" id="r-gia"></strong>
                     <s class="r-gia-goc" id="r-gia-goc" hidden></s>
                   </div>
+                  <span class="r-badge"><svg><use href="#i-check" /></svg> Hợp lệ nhận hoàn tiền</span>
                 </div>
               </div>
 
@@ -345,15 +347,6 @@
                   <span class="r-stat-label" id="r-rate-label">Tỷ lệ hoàn ước tính</span>
                   <strong class="rate" id="r-rate">1,4% – 7%</strong>
                   <span class="rate-sub" id="r-rate-sub" hidden></span>
-                </div>
-              </div>
-
-              <div class="r-note" id="r-note" hidden>
-                <svg><use href="#i-alert" /></svg>
-                <div>
-                  <b>Lưu ý</b>
-                  <p>Tiền hoàn là số tạm tính theo giá hiện tại. Số thực nhận tính theo số tiền bạn thanh toán, sau khi trừ voucher và mã giảm giá.</p>
-                  <p>Tiền hoàn chỉ được ghi nhận khi đơn giao thành công, không hủy, không trả hàng.</p>
                 </div>
               </div>
 
@@ -371,16 +364,22 @@
                 <span>Chủ web chưa cài mã affiliate trong <b>config.js</b> nên link này chưa ghi nhận hoàn tiền.</span>
               </div>
 
-              <span class="muted small">Link hoàn tiền của bạn</span>
+              <a class="btn btn-grad btn-block r-mua" id="r-open" href="#" target="_blank" rel="noopener">
+                <svg><use href="#i-cart" /></svg> <span id="r-open-text">Mở Shopee mua hàng</span>
+              </a>
+
+              <span class="muted small">Hoặc sao chép link hoàn tiền để mở sau</span>
               <div class="out-link">
                 <input id="r-link" type="text" readonly aria-label="Link hoàn tiền" />
                 <button class="btn btn-soft btn-sm" type="button" data-action="copy-link"><svg><use href="#i-copy" /></svg>Sao chép</button>
               </div>
-
-              <a class="btn btn-grad btn-block" id="r-open" href="#" target="_blank" rel="noopener">
-                <svg><use href="#i-cart" /></svg> <span id="r-open-text">Mở Shopee mua hàng</span>
-              </a>
               <p class="member-note">Đơn được gắn mã thành viên <b data-member>NSS…</b>. Nhắn mã này cho admin để tra tiền hoàn.</p>
+
+              <details class="r-note" id="r-note" hidden>
+                <summary><svg><use href="#i-alert" /></svg> Lưu ý về số tiền hoàn</summary>
+                <p>Tiền hoàn là số tạm tính theo giá hiện tại. Số thực nhận tính theo số tiền bạn thanh toán, sau khi trừ voucher và mã giảm giá.</p>
+                <p>Tiền hoàn chỉ được ghi nhận khi đơn giao thành công, không hủy, không trả hàng.</p>
+              </details>
             </div>
 
             <div id="r-soon" hidden>
@@ -816,7 +815,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="#trang-chu"><img class="brand-logo" src="images/logo.png" alt="" width="44" height="44" /><span class="brand-text">NghienSanSale<em>.vn</em></span></a>
+        <a class="brand" href="#trang-chu"><img class="brand-logo" src="images/logo-128.png" alt="" width="44" height="44" /><span class="brand-text">NghienSanSale<em>.vn</em></span></a>
         <p>Dán link mua sắm Shopee, Lazada, TikTok Shop để nhận lại tiền hoàn sau mỗi đơn thành công.</p>
       </div>
       <div class="footer-cols">
@@ -861,7 +860,7 @@
   <div class="drawer-backdrop" data-action="close-drawer"></div>
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer-head">
-      <a class="brand" href="#trang-chu" data-action="close-drawer"><img class="brand-logo" src="images/logo.png" alt="" width="44" height="44" /><span class="brand-text">NghienSanSale<em>.vn</em></span></a>
+      <a class="brand" href="#trang-chu" data-action="close-drawer"><img class="brand-logo" src="images/logo-128.png" alt="" width="44" height="44" /><span class="brand-text">NghienSanSale<em>.vn</em></span></a>
       <button class="icon-btn icon-btn--sm" type="button" data-action="close-drawer" aria-label="Đóng menu"><svg><use href="#i-x" /></svg></button>
     </div>
     <nav class="drawer-nav">

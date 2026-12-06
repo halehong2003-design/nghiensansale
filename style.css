@@ -128,6 +128,10 @@ svg:not(.brand-logo) {
 }
 .link-btn svg { width: 17px; height: 17px; }
 .link-btn--muted { color: var(--muted); margin: 0; font-size: 13px; }
+/* Hai link nhỏ dưới nút Lấy link: "Chưa biết cách lấy link?" + "Lưu ý khi mua" */
+.link-hang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
+.link-hang .link-btn { font-size: 13.5px; }
+.link-btn--phu { color: #E25C00; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; color: #fff; padding: 26px 0 0; isolation: isolate; }
@@ -213,7 +217,7 @@ svg:not(.brand-logo) {
 }
 .aff-warn svg { width: 18px; height: 18px; margin-top: 1px; }
 .result .muted.small { display: block; margin-top: 14px; }
-.out-link { display: flex; gap: 8px; margin: 6px 0 14px; }
+.out-link { display: flex; gap: 8px; margin-top: 6px; }
 .out-link input {
   flex: 1; min-width: 0; height: 42px; padding: 0 12px; border-radius: var(--r-sm);
   border: 1.5px dashed #F7A8C8; background: #FFF7FA; color: var(--navy); font-size: 13px; font-weight: 600;
@@ -229,35 +233,50 @@ svg:not(.brand-logo) {
 .spin { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 3px solid rgba(233, 30, 140, .2); border-top-color: var(--pink); animation: quay .8s linear infinite; }
 @keyframes quay { to { transform: rotate(360deg); } }
 
-/* Thẻ sản phẩm: ảnh to, tên đầy đủ, giá, tiền hoàn, lưu ý */
-.r-product { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
-.r-img-wrap { border: 1.5px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #fff; }
-.r-img-wrap img { width: 100%; height: 240px; object-fit: contain; background: #fff; }
-.r-badge {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 12px; border-radius: 999px; background: #FFF1E2; border: 1px solid #FFD3A6;
-  color: #E25C00; font-size: 13px; font-weight: 700;
+/* Thẻ sản phẩm gọn: ảnh nhỏ bên trái, tên + giá bên phải (nút mua hiện ngay, không phải cuộn) */
+.r-product {
+  display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center;
+  margin-bottom: 10px; padding: 10px; border: 1.5px solid var(--line); border-radius: var(--r-md); background: #fff;
 }
-.r-badge svg { width: 16px; height: 16px; }
+.r-product:has(.r-img-wrap[hidden]) { grid-template-columns: 1fr; }
+.r-img-wrap { width: 92px; height: 92px; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.r-img-wrap img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.r-sp { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .r-name {
-  font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.35;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
+.r-gia-dong { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.r-gia { font-size: 18px; font-weight: 900; color: var(--pink); line-height: 1.2; }
+.r-gia-goc { font-size: 13px; font-weight: 600; color: var(--muted); }
+.r-badge {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px 2px 6px; border-radius: 999px; background: #E7F8EF;
+  color: #0E8A55; font-size: 11.5px; font-weight: 700;
+}
+.r-badge svg { width: 13px; height: 13px; stroke-width: 3; }
 .r-stat { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--r-md); background: #FAFAFD; }
 .r-stat > div { min-width: 0; display: flex; flex-direction: column; }
 .r-stat-ico { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #EEF0F7; color: var(--muted); }
 .r-stat-label { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .r-stat-label::after { content: ":"; }
-.r-stat-val { font-size: 20px; font-weight: 900; color: var(--navy); line-height: 1.25; }
-.r-gia-goc { font-size: 13px; font-weight: 600; color: var(--muted); }
 .r-stat--hoan { background: #FFF6EC; border-color: #FFE0BF; }
 .r-stat--hoan .r-stat-ico { background: #FFE6CC; color: #F06A00; }
 .r-stat .rate-sub { margin-top: 2px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
-.r-note { display: flex; gap: 10px; margin-top: 10px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--r-md); background: #fff; font-size: 13px; line-height: 1.5; }
-.r-note svg { width: 18px; height: 18px; margin-top: 1px; color: #E5484D; }
-.r-note b { color: var(--navy); }
-.r-note p { margin-top: 4px; color: var(--muted); }
-@media (max-width: 560px) { .r-img-wrap img { height: min(78vw, 320px); } }
+.paste-card .r-mua { margin-top: 14px; height: 54px; font-size: 16px; }
+/* Lưu ý tiền hoàn: gập lại, bấm mới mở để thẻ kết quả gọn */
+.r-note { margin-top: 12px; border: 1.5px solid var(--line); border-radius: var(--r-md); background: #fff; font-size: 13px; line-height: 1.5; }
+.r-note summary {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer;
+  list-style: none; font-weight: 700; color: var(--navy);
+}
+.r-note summary::-webkit-details-marker { display: none; }
+.r-note summary::after { content: "+"; margin-left: auto; font-size: 18px; line-height: 1; color: var(--muted); }
+.r-note[open] summary::after { content: "–"; }
+.r-note summary svg { width: 17px; height: 17px; color: #E5484D; }
+.r-note p { padding: 0 14px 10px 39px; color: var(--muted); }
+/* Thẻ ô dán / kết quả không bị thanh trên và thanh dưới che khi cuộn tới */
+.paste-card { scroll-margin-top: 76px; scroll-margin-bottom: calc(var(--nav-h) + var(--safe-b) + 12px); }
 
 /* ---------- Cài app ---------- */
 .install-card {
@@ -1166,4 +1185,22 @@ body {
   .topbar .brand { gap: 6px; }
   .topbar .brand-logo { width: 34px; height: 34px; }
   .topbar .brand-text { font-size: 16px; }
+}
+
+/* Mượt hơn (06/12/2026): chuyển trang mờ dần, nút chat tự thu lại khi cuộn xuống */
+@media (prefers-reduced-motion: no-preference) {
+  .chuyen-trang .view:not([hidden]) { animation: hienTrang .28s ease-out both; }
+}
+@keyframes hienTrang { from { opacity: 0; } to { opacity: 1; } }
+.chat-fab { transition: transform .25s ease, opacity .25s ease; }
+.chat-fab.is-an { transform: translateY(18px) scale(.5); opacity: 0; pointer-events: none; }
+
+/* Máy tính: tiêu đề gọn đúng 2 dòng ("Mua Shopee, Lazada, TikTok" / "Nhận lại tiền hoàn mỗi đơn"),
+   trước đây chữ 46px bị xuống 4 dòng, chữ "đơn" rơi một mình */
+@media (min-width: 960px) {
+  .hero-inner { grid-template-columns: 1.15fr .85fr; }
+  .hero h1 { font-size: 38px; line-height: 1.2; text-wrap: balance; }
+}
+@media (min-width: 1120px) {
+  .hero h1 { font-size: 42px; }
 }
