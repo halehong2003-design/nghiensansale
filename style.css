@@ -1149,3 +1149,21 @@ body {
 .bv-bl-tl p { margin-top: 4px; font-size: 14.5px; line-height: 1.6; overflow-wrap: anywhere; }
 .bv-bl-trong { padding: 18px 0 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
 @media (min-width: 640px) { .bv-bl { padding: 22px 28px; } }
+
+/* Điện thoại: mở web là thấy ngay ô dán link (06/12/2026).
+   Bỏ dòng "Mua Shopee, Lazada, TikTok" (đã có nút sàn bên dưới), bỏ đoạn giới thiệu và túi 3D. */
+@media (max-width: 959px) {
+  .hero { padding-top: 14px; }
+  .h1-san, .hero-sub, .hero-3d { display: none; }
+  .hero h1 { margin-top: 10px; font-size: 28px; line-height: 1.15; }
+  .platforms { margin-top: 12px; }
+  .hero-inner { gap: 16px; }
+  .paste-label { padding-right: 0; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 25px; }
+  .topbar-inner { gap: 10px; }
+  .topbar .brand { gap: 6px; }
+  .topbar .brand-logo { width: 34px; height: 34px; }
+  .topbar .brand-text { font-size: 16px; }
+}
