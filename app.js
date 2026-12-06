@@ -296,6 +296,7 @@
     $("#r-link").value = kq.link;
     $("#r-open").href = kq.link;
     $("#r-open-text").textContent = "Mở " + ten + " mua hàng";
+    veQR(kq.link, ten);
 
     luuLichSu({ san, sanPham, link: kq.link, ten: coSp ? sp.ten : "", t: Date.now() });
     cuonToiKetQua();
@@ -439,8 +440,9 @@
     veAnh($(".top-user-ava", $("#top-user")), anh);
     veAnh($(".member-card .avatar"), anh);
     if (!vao) return;
-    $("#top-user-ten").textContent = tv.hoTen.split(" ").pop() || tv.hoTen;
-    $("#tk-ten").textContent = tv.hoTen;
+    const hoTen = String(tv.hoTen || tv.email || "");
+    $("#top-user-ten").textContent = hoTen.split(" ").pop() || hoTen;
+    $("#tk-ten").textContent = hoTen;
     $("#tk-email").textContent = tv.email || "";
     $("#tk-sdt").textContent = tv.sdt || "";
     const f = $("#tk-nhan-tien");
@@ -904,7 +906,7 @@
   }
   function dong(id) {
     $(id).hidden = true;
-    if ($("#guide").hidden && $("#drawer").hidden && $("#auth").hidden) document.body.style.overflow = "";
+    if (!$$(".modal, .drawer, .tim-nhanh").some((m) => !m.hidden)) document.body.style.overflow = "";
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
   document.addEventListener("keydown", (e) => {
@@ -912,6 +914,8 @@
     if (!$("#guide").hidden) dong("#guide");
     if (!$("#drawer").hidden) dong("#drawer");
     if (!$("#auth").hidden) { choLink = false; dong("#auth"); }
+    if (!$("#thong-bao").hidden) dongThongBao();
+    if (!$("#tim-nhanh").hidden) dong("#tim-nhanh");
   });
 
   /* =====================================================================
@@ -1427,6 +1431,286 @@
     }, 60);
   }
 
+  /* =====================================================================
+     MÃ QR CHO LINK HOÀN TIỀN (máy tính: quét bằng điện thoại để mua)
+     ===================================================================== */
+  const laMayTinh = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function veQR(link, tenSan) {
+    const khung = $("#r-qr");
+    const ok = !!(window.NSS_QR && link && window.NSS_QR.ve($("#r-qr-anh"), link, 480));
+    khung.hidden = !ok;
+    if (!ok) return;
+    $("#r-qr-san").textContent = tenSan;
+    khung.open = laMayTinh; // trên điện thoại thì gập lại cho gọn
+  }
+  function taiQR() {
+    const qr = $("#r-qr-anh");
+    const le = 36, chan = 78;
+    const c = document.createElement("canvas");
+    c.width = qr.width + le * 2;
+    c.height = qr.height + le * 2 + chan;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(qr, le, le);
+    g.textAlign = "center";
+    g.fillStyle = "#191B3D";
+    g.font = "700 26px 'Be Vietnam Pro', system-ui, sans-serif";
+    g.fillText("Quét để mua – nhận lại tiền hoàn", c.width / 2, qr.height + le + 30);
+    g.fillStyle = "#F5317F";
+    g.font = "800 24px 'Be Vietnam Pro', system-ui, sans-serif";
+    g.fillText("Nghiện Săn Sale", c.width / 2, qr.height + le + 64);
+    c.toBlob((b) => {
+      if (!b) { toast("Chưa tạo được ảnh, bạn thử lại nhé"); return; }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = "ma-qr-hoan-tien.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      toast("Đã tải ảnh mã QR về máy");
+    }, "image/png");
+  }
+
+  /* =====================================================================
+     CHẾ ĐỘ TỐI (lưu trên máy, lần sau mở web vẫn giữ)
+     ===================================================================== */
+  const laToi = () => document.documentElement.dataset.theme === "toi";
+  function datGiaoDien(toi, luu = true) {
+    const html = document.documentElement;
+    if (toi) html.dataset.theme = "toi";
+    else delete html.dataset.theme;
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = toi ? "#0D0F22" : "#F5317F";
+    $$(".nut-toi").forEach((b) => b.setAttribute("aria-checked", String(toi)));
+    if (luu) store.set("nss_giao_dien", toi ? "toi" : "sang");
+  }
+  function doiGiaoDien() {
+    const html = document.documentElement;
+    html.classList.add("doi-mau"); // đổi màu từ từ cho dịu mắt
+    datGiaoDien(!laToi());
+    setTimeout(() => html.classList.remove("doi-mau"), 450);
+    toast(laToi() ? "Đã bật chế độ tối 🌙" : "Đã tắt chế độ tối ☀️");
+  }
+
+  /* =====================================================================
+     THÔNG BÁO HỆ THỐNG (popup, sửa nội dung ở config.js → thongBao)
+     ===================================================================== */
+  const maThongBao = () => String((C.thongBao && (C.thongBao.ma || C.thongBao.tieuDe)) || "");
+  function hienThongBao() {
+    const tb = C.thongBao;
+    if (!tb || !tb.bat || !tb.tieuDe) return;
+    if (store.get("nss_tb_da_xem", "") === maThongBao()) return;
+    if (location.hash.startsWith("#bai-viet/")) return; // đang đọc bài thì không làm phiền
+    setTimeout(() => {
+      // đang mở hộp khác (đăng nhập, hướng dẫn…) thì để lần sau
+      if ($$(".modal, .drawer, .tim-nhanh").some((m) => !m.hidden)) return;
+      $("#tb-tieu-de").textContent = tb.tieuDe;
+      $("#tb-noi-dung").textContent = tb.noiDung || "";
+      const nut = $("#tb-nut");
+      nut.textContent = tb.nut || "Tuyệt vời";
+      nut.href = tb.link || "#";
+      mo("#thong-bao");
+    }, 1200);
+  }
+  function dongThongBao() {
+    store.set("nss_tb_da_xem", maThongBao());
+    dong("#thong-bao");
+  }
+  function bamThongBao() {
+    const link = String((C.thongBao && C.thongBao.link) || "");
+    dongThongBao();
+    if (link.startsWith("#")) location.hash = link;
+    else if (/^https?:\/\//i.test(link)) window.open(link, "_blank", "noopener");
+  }
+
+  /* =====================================================================
+     NÚT LÊN ĐẦU TRANG (vòng tròn chạy theo độ cuộn)
+     ===================================================================== */
+  function nutLenDau() {
+    const nut = $("#len-dau");
+    const chay = $(".len-dau-chay");
+    if (!nut || !chay) return;
+    const chuVi = 2 * Math.PI * 21;
+    chay.style.strokeDasharray = String(chuVi);
+    nut.hidden = false;
+    let cho = false;
+    const ve = () => {
+      cho = false;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      nut.classList.toggle("is-hien", y > 500);
+      chay.style.strokeDashoffset = String(chuVi * (1 - (max > 0 ? Math.min(1, y / max) : 0)));
+    };
+    window.addEventListener("scroll", () => { if (!cho) { cho = true; requestAnimationFrame(ve); } }, { passive: true });
+    window.addEventListener("hashchange", () => setTimeout(ve, 60));
+    nut.addEventListener("click", () => window.scrollTo({ top: 0, behavior: itChuyenDong ? "auto" : "smooth" }));
+    ve();
+  }
+
+  /* =====================================================================
+     THANH TẢI MỎNG TRÊN CÙNG (hiện khi web đang hỏi máy chủ / chuyển trang)
+     ===================================================================== */
+  const thanhTai = (() => {
+    const el = $("#tai-tren");
+    let dang = 0;
+    let hen;
+    return {
+      bat() {
+        if (!el || dang++ > 0) return;
+        clearTimeout(hen);
+        el.classList.remove("xong", "chay");
+        void el.offsetWidth; // chạy lại từ đầu
+        el.classList.add("chay");
+      },
+      tat() {
+        if (!el || dang === 0 || --dang > 0) return;
+        el.classList.remove("chay");
+        el.classList.add("xong");
+        hen = setTimeout(() => el.classList.remove("xong"), 600);
+      },
+    };
+  })();
+  if (window.fetch) {
+    const fetchGoc = window.fetch.bind(window);
+    window.fetch = (...thamSo) => {
+      thanhTai.bat();
+      return fetchGoc(...thamSo).finally(() => thanhTai.tat());
+    };
+  }
+  window.addEventListener("hashchange", () => { thanhTai.bat(); setTimeout(() => thanhTai.tat(), 280); });
+
+  /* =====================================================================
+     TÌM NHANH (Ctrl + K, phím "/", hoặc nút kính lúp)
+     ===================================================================== */
+  const DEN = (hash) => () => { if (location.hash === hash) dieuHuong(); else location.hash = hash; };
+  const LOI_TAT = [
+    { ten: "Dán link lấy hoàn tiền", mo: "Shopee, Lazada, TikTok Shop", ico: "i-link", tu: "dan link lay link hoan tien shopee lazada tiktok mua hang", lam: () => oDanLink() },
+    { ten: "Ví hoàn tiền", mo: "Số dư, đơn hàng, lịch sử rút", ico: "i-wallet", tu: "vi hoan tien so du don hang tien ve", lam: DEN("#vi") },
+    { ten: "Mã giảm giá", mo: "Voucher Shopee, Lazada, TikTok Shop", ico: "i-ticket", tu: "ma giam gia voucher khuyen mai coupon code", lam: DEN("#ma-giam-gia") },
+    { ten: "Hướng dẫn lấy link sản phẩm", mo: "Cách copy link trong app", ico: "i-info", tu: "huong dan cach lay link copy chia se", lam: () => HANH_DONG["open-guide"]() },
+    { ten: "Lưu ý khi mua hàng", mo: "5 điều để không mất tiền hoàn", ico: "i-alert", tu: "luu y mat tien hoan gio hang adblock", lam: DEN("#luu-y") },
+    { ten: "Tiền hoàn về như thế nào?", mo: "Khi nào được duyệt, khi nào rút được", ico: "i-clock", tu: "quy trinh tien hoan bao lau duyet khi nao rut", lam: DEN("#quy-trinh") },
+    { ten: "Rút tiền về ngân hàng", mo: "Tối thiểu " + gonTien(C.rutToiThieu || 50000), ico: "i-bank", tu: "rut tien ngan hang chuyen khoan", lam: DEN("#vi") },
+    { ten: "Cẩm nang mua sắm", mo: "Bài viết, mẹo săn sale", ico: "i-book", tu: "cam nang blog tin tuc bai viet meo", lam: DEN("#tin-tuc") },
+    { ten: "Tài khoản của tôi", mo: "Thông tin nhận tiền, đăng xuất", ico: "i-user", tu: "tai khoan ca nhan thong tin ngan hang so tai khoan dang xuat", lam: DEN("#tai-khoan") },
+    { ten: "Trang chủ", ico: "i-home", tu: "trang chu home", lam: DEN("#trang-chu") },
+    { ten: "Vào nhóm Facebook", mo: "Cộng đồng săn sale", ico: "i-users", tu: "nhom facebook cong dong group", lam: DEN("#nhom-facebook") },
+    { ten: "Nhắn admin hỗ trợ", ico: "i-chat", tu: "nhan admin ho tro lien he chat zalo", lam: () => C.hoTro && window.open(C.hoTro, "_blank", "noopener"), an: () => !C.hoTro },
+    { ten: "Cài app lên màn hình chính", ico: "i-download", tu: "cai app ung dung man hinh chinh tai", lam: () => HANH_DONG["show-install"]() },
+    { ten: "Bật / tắt chế độ tối", ico: "i-moon", tu: "che do toi dark mode giao dien sang ban dem mau", lam: () => doiGiaoDien() },
+    { ten: "Đăng nhập / Đăng ký", ico: "i-login", tu: "dang nhap dang ky tai khoan login", lam: () => moAuth(), an: () => !MAY_CHU() || daVao() },
+  ];
+  let tnDs = [];
+  let tnChon = 0;
+
+  function moTim() {
+    if (!$("#drawer").hidden) dong("#drawer");
+    const o = $("#tn-input");
+    o.value = "";
+    locTim();
+    mo("#tim-nhanh");
+    setTimeout(() => o.focus({ preventScroll: true }), 30);
+  }
+
+  function locTim() {
+    const q = $("#tn-input").value.trim();
+    const tu = boDau(q).split(/\s+/).filter(Boolean);
+    const khop = (chu) => tu.every((t) => chu.includes(t));
+    const ds = [];
+    if (q && tachLink(q)) {
+      ds.push({ ten: "Lấy link hoàn tiền cho link này", mo: q.length > 70 ? q.slice(0, 70) + "…" : q, ico: "i-zap", loai: "Dán link", lam: () => layLinkTuTim(q) });
+    }
+    const coTheDung = LOI_TAT.filter((m) => !(m.an && m.an()));
+    if (!tu.length) {
+      coTheDung.slice(0, 8).forEach((m) => ds.push({ ...m, loai: "Chức năng" }));
+    } else {
+      coTheDung.filter((m) => khop(boDau(m.ten + " " + (m.mo || "") + " " + m.tu)))
+        .slice(0, 6).forEach((m) => ds.push({ ...m, loai: "Chức năng" }));
+      BAI.filter((b) => khop(boDau(b.tieuDe + " " + (b.moTa || "") + " " + (b.chuyenMuc || "") + " " + (b.the || []).join(" "))))
+        .slice(0, 6).forEach((b) => ds.push({ ten: b.tieuDe, mo: b.chuyenMuc || "Bài viết", ico: "i-book", loai: "Bài viết", lam: DEN("#bai-viet/" + b.slug) }));
+    }
+    tnDs = ds;
+    tnChon = 0;
+    $("#tn-nhom").textContent = !q ? "Gợi ý truy cập nhanh" : ds.length ? "Kết quả tìm kiếm" : "";
+    const ul = $("#tn-ds");
+    ul.textContent = "";
+    if (!ds.length) {
+      const li = document.createElement("li");
+      li.className = "tn-trong";
+      const b = document.createElement("b");
+      b.textContent = "Không tìm thấy kết quả nào";
+      const p = document.createElement("span");
+      p.textContent = "Không có chức năng hay bài viết nào khớp với “" + q + "”. Thử từ khác, hoặc dán link sản phẩm vào đây.";
+      li.append(b, p);
+      ul.append(li);
+      return;
+    }
+    ds.forEach((m, i) => {
+      const li = document.createElement("li");
+      li.id = "tn-" + i;
+      li.setAttribute("role", "option");
+      li.innerHTML = '<span class="tn-ico"><svg><use href="#' + m.ico + '" /></svg></span><span class="tn-chu"><b></b><small></small></span><span class="tn-loai"></span>';
+      li.querySelector("b").textContent = m.ten;
+      li.querySelector("small").textContent = m.mo || "";
+      li.querySelector(".tn-loai").textContent = m.loai;
+      li.addEventListener("click", () => chonTim(i));
+      li.addEventListener("mousemove", () => { if (tnChon !== i) { tnChon = i; toSangTim(); } });
+      ul.append(li);
+    });
+    toSangTim();
+  }
+
+  function toSangTim() {
+    $$("#tn-ds [role=option]").forEach((li, i) => {
+      li.classList.toggle("is-chon", i === tnChon);
+      li.setAttribute("aria-selected", String(i === tnChon));
+      if (i === tnChon) li.scrollIntoView({ block: "nearest" });
+    });
+    $("#tn-input").setAttribute("aria-activedescendant", tnDs.length ? "tn-" + tnChon : "");
+  }
+
+  function chonTim(i) {
+    const m = tnDs[i];
+    if (!m) return;
+    dong("#tim-nhanh");
+    m.lam();
+  }
+
+  function layLinkTuTim(q) {
+    const chay = () => {
+      if (!result.hidden) datLai();
+      input.value = q;
+      xuLyLink();
+    };
+    if (location.hash && location.hash !== "#trang-chu") { location.hash = "#trang-chu"; setTimeout(chay, 80); }
+    else chay();
+  }
+
+  $("#tn-input").addEventListener("input", locTim);
+  $("#tn-input").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!tnDs.length) return;
+      tnChon = (tnChon + (e.key === "ArrowDown" ? 1 : -1) + tnDs.length) % tnDs.length;
+      toSangTim();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      chonTim(tnChon);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    const goPhim = e.target.closest && e.target.closest("input, textarea, select, [contenteditable]");
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if ($("#tim-nhanh").hidden) moTim(); else dong("#tim-nhanh");
+    } else if (e.key === "/" && !goPhim && !e.ctrlKey && !e.metaKey && !$$(".modal, .drawer, .tim-nhanh").some((m) => !m.hidden)) {
+      e.preventDefault();
+      moTim();
+    }
+  });
+
   /* ---------- Bấm các nút có data-action ---------- */
   const HANH_DONG = {
     "focus-paste": oDanLink,
@@ -1450,6 +1734,12 @@
     "clear-history": () => { store.set("nss_history", []); veLichSu(); toast("Đã xóa lịch sử link"); },
     "rut-tien": bamRut,
     "tai-vi": () => taiVi(true),
+    "tai-qr": taiQR,
+    "doi-giao-dien": doiGiaoDien,
+    "mo-tim": moTim,
+    "dong-tim": () => dong("#tim-nhanh"),
+    "dong-thong-bao": dongThongBao,
+    "bam-thong-bao": bamThongBao,
     "close-install": () => { $("#install-card").hidden = true; store.set("nss_install_closed", Date.now()); },
     "show-install": () => hienCai(promptCai ? "android" : "ios", true),
     install: async () => {
@@ -1564,6 +1854,9 @@
   hienDan();
   nutChatTuAn();
   taiMaTuDong();
+  datGiaoDien(laToi(), false);
+  nutLenDau();
+  hienThongBao();
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

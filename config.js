@@ -58,6 +58,20 @@ window.NSS_CONFIG = {
   // Tạm để nhóm Facebook; có Zalo cá nhân hoặc Messenger thì dán link đó vào đây.
   hoTro: "https://www.facebook.com/groups/616762932236833",
 
+  /* ---------- THÔNG BÁO HỆ THỐNG (popup hiện khi khách mở web) ----------
+     bat: true = hiện, false = tắt.
+     ma: mỗi thông báo một mã. Khách đã đóng thì không hiện lại;
+         muốn báo tin MỚI cho mọi người thì đổi sang mã khác (vd "tb-2").
+     nut / link: chữ trên nút và chỗ bấm vào (vd "#vi", "#ma-giam-gia" hoặc link Facebook). */
+  thongBao: {
+    bat: true,
+    ma: "vi-tu-dong-12-2026",
+    tieuDe: "🎉 Ví hoàn tiền tự động đã ra mắt!",
+    noiDung: "Đơn bạn mua qua link hoàn tiền sẽ được cập nhật vào mục Ví, kèm số tiền hoàn của từng đơn. Sàn duyệt đơn xong là bạn rút được về ngân hàng, từ 50.000đ.",
+    nut: "Xem Ví của tôi",
+    link: "#vi",
+  },
+
   /* ---------- MÃ GIẢM GIÁ ----------
      Mã Shopee được GitHub tự lấy 2 tiếng/lần vào file data/ma-giam-gia.json,
      không cần sửa ở đây.
