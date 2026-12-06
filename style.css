@@ -1204,3 +1204,31 @@ body {
 @media (min-width: 1120px) {
   .hero h1 { font-size: 42px; }
 }
+
+/* ===== Ví hoàn tiền tự động (07/12/2026) ===== */
+#vi-the[hidden], #vi-vao[hidden], #vi-rut-khung[hidden], #vi-khach[hidden] { display: none; }
+.wallet-so { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.wallet-so div { padding: 9px 10px; border-radius: 12px; background: rgba(255, 255, 255, .12); min-width: 0; }
+.wallet-so span { display: block; font-size: 11.5px; color: rgba(255, 255, 255, .75); }
+.wallet-so b { display: block; font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wallet-actions .btn.is-tat { opacity: .62; }
+.dang-tai svg { animation: quay .8s linear infinite; }
+.vi-cap-nhat { font-size: 12px; color: var(--muted); }
+.vi-ds { grid-template-columns: minmax(0, 1fr); }
+.vi-ds li { min-width: 0; }
+.vi-ds .h-info strong { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vi-phai { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.vi-phai b { font-size: 14.5px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+.vi-muc--duyet .vi-phai b { color: #0E9F6E; }
+.vi-muc--huy .vi-phai b { color: var(--muted); font-weight: 600; text-decoration: line-through; }
+.vi-tt { font-size: 11px; font-weight: 700; line-height: 1.2; padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #B45309; white-space: nowrap; }
+.vi-tt--duyet, .vi-tt--da_tra { background: #DCFCE7; color: #15803D; }
+.vi-tt--huy, .vi-tt--tu_choi { background: #F1F2F6; color: var(--muted); }
+.vi-tt--tam_giu { background: #EDE9FE; color: #6D28D9; }
+.h-plat--rut { background: var(--grad-navy); }
+.h-plat svg { width: 20px; height: 20px; }
+.vi-giai-thich { margin-top: 12px; }
+.vi-giai-thich summary { padding-left: 14px; }
+.vi-giai-thich p { padding-left: 14px; }
+.vi-giai-thich p b { color: var(--navy); }
+.vi-giai-thich a { color: var(--pink); font-weight: 700; }

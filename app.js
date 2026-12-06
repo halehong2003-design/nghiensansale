@@ -70,7 +70,7 @@
     t.textContent = msg;
     t.classList.add("is-show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("is-show"), 2200);
+    toastTimer = setTimeout(() => t.classList.remove("is-show"), Math.max(2200, String(msg).length * 55));
   }
 
   async function saoChep(text, msg = "Đã sao chép") {
@@ -393,13 +393,17 @@
   }
 
   function datPhien(p, thongTin) {
+    const doiPhien = (p || "") !== phien;
     phien = p || "";
     tv = thongTin || null;
     store.set("nss_phien", phien);
     store.set("nss_tv", tv);
     MEMBER = MAY_CHU() && tv && tv.ma ? tv.ma : MA_MAY;
+    if (doiPhien) { vi = null; viTaiLuc = 0; }
     veTaiKhoan();
     veGhiBL();
+    veVi();
+    if (doiPhien && daVao() && !$("#view-vi").hidden) taiVi();
   }
 
   // Ảnh đại diện trong vòng tròn (tài khoản Google cũ; không có ảnh thì giữ biểu tượng người)
@@ -604,6 +608,141 @@
   function khoiDongTaiKhoan() {
     veTaiKhoan();
     if (MAY_CHU() && phien) goiTk("/tai-khoan").then((kq) => { if (kq.ok && phien) datPhien(phien, kq.tv); });
+  }
+
+  /* =====================================================================
+     VÍ HOÀN TIỀN: đơn TikTok Shop + Lazada tự ghi nhận, số dư, rút tiền
+     (máy chủ: GET /vi, POST /vi/rut – máy chủ tự lấy đơn từ sàn 30 phút/lần)
+     ===================================================================== */
+  let vi = null;        // dữ liệu ví tải lần gần nhất
+  let viTaiLuc = 0;
+  let viDangTai = false;
+  let viHen = 0;
+  const TT_DON = { cho: "Chờ duyệt", duyet: "Đã duyệt", huy: "Đã hủy", tam_giu: "Tạm giữ" };
+  const TT_RUT = { cho: "Đang xử lý", da_tra: "Đã chuyển", tu_choi: "Từ chối" };
+  const ngayGio = (giay) => {
+    const d = new Date(giay * 1000);
+    const h = (n) => String(n).padStart(2, "0");
+    return h(d.getHours()) + ":" + h(d.getMinutes()) + " " + h(d.getDate()) + "/" + h(d.getMonth() + 1);
+  };
+  const coTkNhan = () => !!(tv && tv.nganHang && tv.soTk && tv.chuTk);
+
+  function dongVi(cls, trai, tieuDe, phu, soTien, tt, ttChu) {
+    const li = document.createElement("li");
+    li.className = "vi-muc vi-muc--" + tt;
+    li.innerHTML =
+      trai + '<div class="h-info"><strong></strong><span></span></div>' +
+      '<div class="vi-phai"><b></b><span class="vi-tt vi-tt--' + tt + '"></span></div>';
+    li.querySelector("strong").textContent = tieuDe;
+    li.querySelector(".h-info span").textContent = phu;
+    li.querySelector(".vi-phai b").textContent = soTien;
+    li.querySelector(".vi-tt").textContent = ttChu;
+    if (cls) li.classList.add(cls);
+    return li;
+  }
+
+  function veVi() {
+    const co = !!MAY_CHU();
+    const vao = co && daVao();
+    $("#vi-khach").hidden = !co || vao;
+    $("#vi-the").hidden = !vao;
+    $("#vi-vao").hidden = !vao;
+    if (!vao) return;
+    const d = vi;
+    const so = (k) => (d ? tien(d[k] || 0) : "…");
+    $("#vi-co-the-rut").textContent = so("coTheRut");
+    $("#vi-cho").textContent = so("tamTinh");
+    $("#vi-dang-rut").textContent = so("dangRut");
+    $("#vi-da-rut").textContent = so("daRut");
+    $("#vi-cap-nhat").textContent = d && d.capNhat ? "Cập nhật " + ngayGio(d.capNhat) : "";
+    if (d) {
+      const min = d.rutToiThieu || C.rutToiThieu || 50000;
+      $("#vi-note").textContent =
+        d.dangRut > 0 ? "Yêu cầu rút " + tien(d.dangRut) + " đang chờ admin chuyển (1–3 ngày làm việc)."
+        : !coTkNhan() ? "Lưu ngân hàng hoặc ví MoMo ở mục Tài khoản để rút tiền."
+        : d.coTheRut >= min ? "Bấm Rút tiền để nhận " + tien(d.coTheRut) + " về " + tv.nganHang + "."
+        : "Rút từ " + tien(min) + ". Tiền vào mục Có thể rút khi sàn duyệt đơn.";
+    }
+    $("#vi-nut-rut").classList.toggle("is-tat", !d || d.dangRut > 0 || d.coTheRut < (d.rutToiThieu || 0));
+
+    const ul = $("#vi-don");
+    ul.innerHTML = "";
+    const don = d ? d.don || [] : [];
+    don.forEach((x) => {
+      const s = SAN[x.san] || SAN.tiktok;
+      ul.appendChild(dongVi(
+        "", '<span class="h-plat h-plat--' + (SAN[x.san] ? x.san : "tiktok") + '">' + s.chu + "</span>",
+        x.ten || "Sản phẩm " + s.ten,
+        s.ten + " · " + ngayGio(x.luc) + (x.giaTri ? " · đơn " + tien(x.giaTri) : ""),
+        "+" + tien(x.tienHoan), x.trangThai, TT_DON[x.trangThai] || TT_DON.cho
+      ));
+    });
+    $("#vi-don-trong").hidden = !d || don.length > 0;
+
+    const rut = d ? d.rut || [] : [];
+    $("#vi-rut-khung").hidden = !rut.length;
+    const ur = $("#vi-rut");
+    ur.innerHTML = "";
+    rut.forEach((r) => {
+      ur.appendChild(dongVi(
+        "vi-muc--rut", '<span class="h-plat h-plat--rut"><svg><use href="#i-bank"/></svg></span>',
+        "Rút về " + r.nganHang + " " + r.soTk,
+        ngayGio(r.luc) + (r.ghiChu ? " · " + r.ghiChu : ""),
+        tien(r.soTien), r.trangThai, TT_RUT[r.trangThai] || TT_RUT.cho
+      ));
+    });
+  }
+
+  async function taiVi(bam, lanSau) {
+    if (!MAY_CHU() || !daVao() || viDangTai) return;
+    viDangTai = true;
+    const nut = $("#vi-nut-tai");
+    nut.disabled = true;
+    nut.classList.add("dang-tai");
+    const kq = await goiTk("/vi");
+    viDangTai = false;
+    nut.disabled = false;
+    nut.classList.remove("dang-tai");
+    if (!kq.ok) {
+      if (bam === true || !vi) toast(kq.loi || "Chưa tải được ví, thử lại sau");
+      return veVi();
+    }
+    vi = kq;
+    viTaiLuc = Date.now();
+    veVi();
+    if (bam === true) toast("Đã cập nhật ví");
+    // Lần lấy đơn trước đã lâu: máy chủ vừa đi lấy đơn mới, đợi chút rồi tải lại một lần
+    clearTimeout(viHen);
+    if (!lanSau && (!kq.capNhat || Date.now() / 1000 - kq.capNhat > 15 * 60)) viHen = setTimeout(() => taiVi(false, true), 9000);
+  }
+
+  function moVi() {
+    veVi();
+    if (daVao() && (!vi || Date.now() - viTaiLuc > 60 * 1000)) taiVi();
+  }
+
+  async function bamRut() {
+    if (!daVao()) return moAuth();
+    if (!vi) return taiVi(true);
+    const min = vi.rutToiThieu || C.rutToiThieu || 50000;
+    if (vi.dangRut > 0) return toast("Yêu cầu rút " + tien(vi.dangRut) + " đang chờ admin chuyển");
+    if (vi.coTheRut < min) return toast("Cần từ " + tien(min) + " trong mục Có thể rút");
+    if (!coTkNhan()) {
+      toast("Bạn lưu thông tin nhận tiền trước nhé");
+      location.hash = "#tai-khoan";
+      return;
+    }
+    if (!confirm("Rút " + tien(vi.coTheRut) + " về " + tv.nganHang + " · " + tv.soTk + " · " + tv.chuTk + "?")) return;
+    const nut = $("#vi-nut-rut");
+    nut.disabled = true;
+    const kq = await goiTk("/vi/rut", {});
+    nut.disabled = false;
+    if (!kq.ok) {
+      toast(kq.loi || "Chưa gửi được yêu cầu, thử lại sau");
+      return taiVi();
+    }
+    toast("Đã gửi yêu cầu rút " + tien(kq.soTien) + ". Admin chuyển trong 1–3 ngày làm việc.");
+    taiVi();
   }
 
   /* =====================================================================
@@ -1269,6 +1408,7 @@
     if (dich && !dich.closest("#view-trang-chu")) view = dich.closest(".view")?.id.replace("view-", "") || view;
 
     VIEWS.forEach((v) => ($("#view-" + v).hidden = v !== view));
+    if (view === "vi") moVi();
     const navView = view === "bai-viet" ? "tin-tuc" : view;
     $$("[data-nav]").forEach((a) => a.classList.toggle("is-active", a.dataset.nav === navView));
     document.title = $("#view-" + view).dataset.title;
@@ -1308,6 +1448,8 @@
     "auth-dk": () => ($("#auth").hidden ? moAuth("", "dk") : hienBuocAuth("dk")),
     "auth-vao": () => ($("#auth").hidden ? moAuth("", "vao") : hienBuocAuth("vao")),
     "clear-history": () => { store.set("nss_history", []); veLichSu(); toast("Đã xóa lịch sử link"); },
+    "rut-tien": bamRut,
+    "tai-vi": () => taiVi(true),
     "close-install": () => { $("#install-card").hidden = true; store.set("nss_install_closed", Date.now()); },
     "show-install": () => hienCai(promptCai ? "android" : "ios", true),
     install: async () => {
