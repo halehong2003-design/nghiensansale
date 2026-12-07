@@ -1,6 +1,30 @@
 {
- "capNhat": "2026-12-07T10:01+07:00",
+ "capNhat": "2026-12-07T12:23+07:00",
  "ma": [
+  {
+   "san": "shopee",
+   "giam": "30%",
+   "toiDa": "50K",
+   "donTu": "",
+   "moTa": "Giảm 30% Đơn Tối Thiểu ₫0 Giảm tối đa ₫50K",
+   "ma": "7311250K",
+   "hetHan": "2026-12-31",
+   "daDung": 80,
+   "nhan": "Toàn Sàn",
+   "link": "https://s.shopee.vn/AKUTidD1sZ"
+  },
+  {
+   "san": "shopee",
+   "giam": "40%",
+   "toiDa": "7K",
+   "donTu": "",
+   "moTa": "Giảm 40% Đơn Tối Thiểu ₫0 Giảm tối đa ₫7K",
+   "ma": "DEC26ID5",
+   "hetHan": "2026-12-31",
+   "daDung": 70,
+   "nhan": "Xử Lý Bởi Shopee",
+   "link": "https://shopee.vn/user/voucher-wallet"
+  },
   {
    "san": "shopee",
    "giam": "30%",
@@ -11,7 +35,7 @@
    "hetHan": "2026-12-15",
    "daDung": 41,
    "nhan": "Shop triển vọng",
-   "link": "https://shopee.vn/flash_sale"
+   "link": "https://shopee.vn/m/khung-gio-san-sale"
   },
   {
    "san": "shopee",
@@ -80,7 +104,7 @@
    "donTu": "150K",
    "moTa": "Giảm 22% Đơn Tối Thiểu ₫300K Giảm tối đa ₫150K",
    "ma": "YOUTUBEAPR210105",
-   "hetHan": "2026-12-30",
+   "hetHan": "2026-12-29",
    "daDung": 20,
    "nhan": "Toàn Sàn",
    "link": "https://s.shopee.vn/AKUTidD1sZ"
