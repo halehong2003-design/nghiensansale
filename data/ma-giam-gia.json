@@ -1,6 +1,18 @@
 {
- "capNhat": "2026-12-09T00:15+07:00",
+ "capNhat": "2026-12-09T02:03+07:00",
  "ma": [
+  {
+   "san": "shopee",
+   "giam": "35%",
+   "toiDa": "150K",
+   "donTu": "",
+   "moTa": "Giảm 35% Đơn Tối Thiểu ₫0 Giảm tối đa ₫150K",
+   "ma": "SVIPBUNDLE09DEC",
+   "hetHan": "2026-12-09",
+   "daDung": 19,
+   "nhan": "Chọn Lọc",
+   "link": "https://shopee.vn/user/voucher-wallet"
+  },
   {
    "san": "shopee",
    "giam": "33%",
@@ -108,18 +120,6 @@
    "daDung": 10,
    "nhan": "Shopee",
    "link": "https://shopee.vn/user/voucher-wallet"
-  },
-  {
-   "san": "shopee",
-   "giam": "22%",
-   "toiDa": "500K",
-   "donTu": "50K",
-   "moTa": "Giảm 22% Đơn Tối Thiểu ₫50K Giảm tối đa ₫500K",
-   "ma": "METAPAR2MARD22750",
-   "hetHan": "",
-   "daDung": 10,
-   "nhan": "Toàn Sàn",
-   "link": "https://s.shopee.vn/AKUTidD1sZ"
   }
  ]
 }
