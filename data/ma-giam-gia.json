@@ -1,6 +1,18 @@
 {
- "capNhat": "2026-12-14T12:53+07:00",
+ "capNhat": "2026-12-14T15:22+07:00",
  "ma": [
+  {
+   "san": "shopee",
+   "giam": "50%",
+   "toiDa": "500K",
+   "donTu": "",
+   "moTa": "Giảm 50% Đơn Tối Thiểu ₫0 Giảm tối đa ₫500K",
+   "ma": "SVIPDDVKH1512M0C500",
+   "hetHan": "2026-12-15",
+   "daDung": 60,
+   "nhan": "Chọn Lọc",
+   "link": "https://s.shopee.vn/AKUTidD1sZ"
+  },
   {
    "san": "shopee",
    "giam": "30%",
@@ -59,7 +71,7 @@
    "hetHan": "2026-12-31",
    "daDung": 60,
    "nhan": "Shop nổi bật",
-   "link": "https://shopee.vn/flash_sale"
+   "link": "https://shopee.vn/m/khung-gio-san-sale"
   },
   {
    "san": "shopee",
