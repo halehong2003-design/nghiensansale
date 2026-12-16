@@ -1,30 +1,6 @@
 {
- "capNhat": "2026-12-16T13:56+07:00",
+ "capNhat": "2026-12-16T17:52+07:00",
  "ma": [
-  {
-   "san": "shopee",
-   "giam": "30%",
-   "toiDa": "100K",
-   "donTu": "",
-   "moTa": "Giảm 30% Đơn Tối Thiểu ₫0 Giảm tối đa ₫100K",
-   "ma": "SSCBD16112",
-   "hetHan": "2026-12-16",
-   "daDung": 30,
-   "nhan": "Chọn Lọc",
-   "link": "https://shopee.vn/user/voucher-wallet"
-  },
-  {
-   "san": "shopee",
-   "giam": "33%",
-   "toiDa": "70K",
-   "donTu": "",
-   "moTa": "Giảm 33% Đơn Tối Thiểu ₫0 Giảm tối đa ₫70K",
-   "ma": "SSCBD16111",
-   "hetHan": "2026-12-16",
-   "daDung": 40,
-   "nhan": "Chọn Lọc",
-   "link": "https://shopee.vn/user/voucher-wallet"
-  },
   {
    "san": "shopee",
    "giam": "30%",
@@ -32,7 +8,7 @@
    "donTu": "",
    "moTa": "Giảm 30% Đơn Tối Thiểu ₫0 Giảm tối đa ₫50K",
    "ma": "7311250K",
-   "hetHan": "2026-12-31",
+   "hetHan": "2026-12-30",
    "daDung": 20,
    "nhan": "Toàn Sàn",
    "link": "https://s.shopee.vn/AKUTidD1sZ"
@@ -44,7 +20,7 @@
    "donTu": "",
    "moTa": "Giảm 40% Đơn Tối Thiểu ₫0 Giảm tối đa ₫7K",
    "ma": "DEC26ID5",
-   "hetHan": "2026-12-31",
+   "hetHan": "2026-12-30",
    "daDung": 70,
    "nhan": "Xử Lý Bởi Shopee",
    "link": "https://shopee.vn/user/voucher-wallet"
@@ -56,7 +32,7 @@
    "donTu": "20K",
    "moTa": "Giảm 35% Đơn Tối Thiểu ₫20K Giảm tối đa ₫25K",
    "ma": "DEC26ID16",
-   "hetHan": "2026-12-31",
+   "hetHan": "2026-12-30",
    "daDung": 60,
    "nhan": "Xử Lý Bởi Shopee",
    "link": "https://shopee.vn/user/voucher-wallet"
@@ -68,7 +44,7 @@
    "donTu": "200K",
    "moTa": "Giảm ₫40K Đơn Tối Thiểu ₫200K",
    "ma": "AFFDSHOPEE",
-   "hetHan": "2026-12-31",
+   "hetHan": "2026-12-30",
    "daDung": 60,
    "nhan": "Shop nổi bật",
    "link": "https://shopee.vn/m/khung-gio-san-sale"
