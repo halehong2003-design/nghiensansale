@@ -1,6 +1,30 @@
 {
- "capNhat": "2026-12-20T07:55+07:00",
+ "capNhat": "2026-12-20T11:42+07:00",
  "ma": [
+  {
+   "san": "shopee",
+   "giam": "25%",
+   "toiDa": "1TR",
+   "donTu": "700K",
+   "moTa": "Giảm 25% Đơn Tối Thiểu ₫700K Giảm tối đa ₫1Tr",
+   "ma": "SVIPD2012M700C550A",
+   "hetHan": "2026-12-20",
+   "daDung": 80,
+   "nhan": "ShopeeVIP",
+   "link": "https://shopee.vn/user/voucher-wallet"
+  },
+  {
+   "san": "shopee",
+   "giam": "25%",
+   "toiDa": "2TR",
+   "donTu": "1TR",
+   "moTa": "Giảm 25% Đơn Tối Thiểu ₫1Tr Giảm tối đa ₫2Tr",
+   "ma": "SVIPD2012M2000C2000A",
+   "hetHan": "2026-12-20",
+   "daDung": 80,
+   "nhan": "ShopeeVIP",
+   "link": "https://shopee.vn/user/voucher-wallet"
+  },
   {
    "san": "shopee",
    "giam": "30%",
