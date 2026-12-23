@@ -1,6 +1,30 @@
 {
- "capNhat": "2026-12-23T08:02+07:00",
+ "capNhat": "2026-12-23T09:52+07:00",
  "ma": [
+  {
+   "san": "shopee",
+   "giam": "25%",
+   "toiDa": "70K",
+   "donTu": "",
+   "moTa": "Giảm 25% Đơn Tối Thiểu ₫0 Giảm tối đa ₫70K",
+   "ma": "SSCBD23113",
+   "hetHan": "2026-12-23",
+   "daDung": 10,
+   "nhan": "Chọn Lọc",
+   "link": "https://shopee.vn/user/voucher-wallet"
+  },
+  {
+   "san": "shopee",
+   "giam": "33%",
+   "toiDa": "70K",
+   "donTu": "",
+   "moTa": "Giảm 33% Đơn Tối Thiểu ₫0 Giảm tối đa ₫70K",
+   "ma": "SSCBD23111",
+   "hetHan": "2026-12-23",
+   "daDung": 10,
+   "nhan": "Chọn Lọc",
+   "link": "https://shopee.vn/user/voucher-wallet"
+  },
   {
    "san": "shopee",
    "giam": "30%",
