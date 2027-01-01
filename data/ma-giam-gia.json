@@ -1,6 +1,18 @@
 {
- "capNhat": "2027-01-01T23:47+07:00",
+ "capNhat": "2027-01-02T01:49+07:00",
  "ma": [
+  {
+   "san": "shopee",
+   "giam": "40K",
+   "toiDa": "",
+   "donTu": "199K",
+   "moTa": "Giảm ₫40K Đơn Tối Thiểu ₫199K",
+   "ma": "AFFJMUON2",
+   "hetHan": "2027-01-31",
+   "daDung": 10,
+   "nhan": "Shop nổi bật",
+   "link": "https://shopee.vn/m/khung-gio-san-sale"
+  },
   {
    "san": "shopee",
    "giam": "40%",
@@ -8,7 +20,7 @@
    "donTu": "",
    "moTa": "Giảm 40% Đơn Tối Thiểu ₫0 Giảm tối đa ₫7K",
    "ma": "JAN26ID5",
-   "hetHan": "2027-01-30",
+   "hetHan": "2027-01-31",
    "daDung": 20,
    "nhan": "Xử Lý Bởi Shopee",
    "link": "https://shopee.vn/user/voucher-wallet"
